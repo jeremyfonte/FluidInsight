@@ -1,0 +1,265 @@
+package com.liquiddeveloper.fluidsummaries;
+
+import java.awt.*;
+import java.awt.datatransfer.DataFlavor;
+import java.awt.datatransfer.Transferable;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
+import java.io.File;
+import javax.swing.*;
+import javax.swing.border.Border;
+import javax.swing.border.CompoundBorder;
+import javax.swing.border.EmptyBorder;
+import java.util.List;
+
+/**
+ * This app summarizes various text documents dropped onto it using a local LLM
+ */
+public class FluidSummaries {
+    private final JFrame frame;
+
+    /**
+     * Constructor; ultimately creates a GUI
+     */
+    public FluidSummaries() {
+        //Create the window
+        frame = new JFrame("Fluid Summaries");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(600, 600);
+
+        //Make a border layout
+        BorderLayout layout = new BorderLayout();
+        frame.setLayout(layout);
+
+        //Build the UI in the window
+        buildInterface(frame);
+
+        //Show the window
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+    }
+
+    /**
+     * Display the main GUI
+     */
+    public void show() {
+        frame.setVisible(true);
+    }
+
+    /**
+     * Executable method
+     * @param args Not used at this time
+     */
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            new FluidSummaries().show();
+        });
+    }
+
+    /**
+     * Build the entire UI inside the main window
+     * @param frame The main window
+     */
+    private static void buildInterface(JFrame frame) {
+        //create a menu
+        JMenuBar menuBar = createMenu();
+        frame.setJMenuBar(menuBar);
+
+        //this text area and scroll panel will hold a list of files dropped
+        JTextArea filesDropped = new JTextArea("Files you drop will be listed here:\n\n", 8, 10);
+
+        JScrollPane scrollFilesDropped = new JScrollPane(filesDropped);
+
+        JPanel scrollPanel = new JPanel(new BorderLayout());
+        scrollPanel.setBorder(new EmptyBorder(20, 20, 20, 20));
+        scrollPanel.add(scrollFilesDropped, BorderLayout.CENTER);
+
+        JPanel bottomPanel = new JPanel(new BorderLayout());
+        bottomPanel.add(scrollPanel, BorderLayout.CENTER);
+
+
+        //Add the "Summarize" button, which triggers the actual work of this app
+        JButton summarizeButton = new JButton("Summarize");
+        summarizeButton.setMargin(new Insets(10, 20, 10, 20));
+        summarizeButton.setFont(new Font("Sans-serif", Font.BOLD, 18));
+
+        bottomPanel.add(summarizeButton, BorderLayout.SOUTH);
+
+        frame.add(bottomPanel, BorderLayout.SOUTH);
+
+        //create the component that will receive the files
+        //comes with drag and drop functionality
+        JPanel dropPanel = buildDragAndDrop(filesDropped);
+
+        //add the drag and drop panel to the frame
+        frame.add(dropPanel, BorderLayout.CENTER);
+
+        //
+        JPanel infoPanel = buildInfoPanel();
+
+        //add infoPanel to form
+        frame.add(infoPanel, BorderLayout.WEST);
+    }
+
+    private static JMenuBar createMenu() {
+        // 1. Create the JMenuBar
+        JMenuBar menuBar = new JMenuBar();
+
+        // 2. Create the "File" Menu
+        JMenu fileMenu = new JMenu("File");
+        fileMenu.setMnemonic(KeyEvent.VK_F); // Alt + F opens File
+
+        // Create menu items
+        JMenuItem addMenuItem = new JMenuItem("Add File", KeyEvent.VK_A);
+        JMenuItem exitMenuItem = new JMenuItem("Exit");
+
+        // Add action listener to Exit
+        exitMenuItem.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                System.exit(0);
+            }
+        });
+
+        // Add items to the File menu
+        fileMenu.add(addMenuItem);
+        fileMenu.addSeparator(); // Adds a visual dividing line
+        fileMenu.add(exitMenuItem);
+
+        // 3. Create the "Edit" Menu
+        JMenu settingsMenu = new JMenu("Settings");
+        JMenuItem modelItem = new JMenuItem("Model and Other Settings");
+        JMenuItem promptItem = new JMenuItem("Custom Prompt");
+
+        settingsMenu.add(modelItem);
+        settingsMenu.add(promptItem);
+
+        // 4. Add Menus to the Menu Bar
+        menuBar.add(fileMenu);
+        menuBar.add(settingsMenu);
+
+        return menuBar;
+    }
+
+    /**
+     * Create the functionality and integration to drag and drop files onto part of the window
+     * @param filesDropped
+     * @return A UI element with drag and drop functionality for files
+     */
+    private static JPanel buildDragAndDrop(JTextArea filesDropped) {
+        JPanel dropPanel = new JPanel(new BorderLayout());
+
+        JLabel dropLabel = new JLabel("Drag & Drop Files Here", SwingConstants.CENTER);
+        dropPanel.add(dropLabel, BorderLayout.CENTER);
+
+        //create a border around drag and drop area
+        Border lineBorder = BorderFactory.createLineBorder(Color.BLACK, 2);
+
+        //create your inner padding
+        Border dragPadding = new EmptyBorder(20, 25, 20, 25);
+        dropPanel.setBorder(new CompoundBorder(dragPadding, lineBorder));
+
+        //
+        //Code to make the dropPanel drag and drop files
+        //
+        //assign the custom TransferHandler to the panel
+        dropPanel.setTransferHandler(new TransferHandler() {
+            @Override
+            public boolean canImport(TransferHandler.TransferSupport info) {
+                //check if the drop contains file data
+                return info.isDataFlavorSupported(DataFlavor.javaFileListFlavor);
+            }
+
+            @Override
+            @SuppressWarnings("unchecked")
+            public boolean importData(TransferHandler.TransferSupport info) {
+                if (!canImport(info)) {
+                    return false;
+                }
+
+                try {
+                    //fetch the transferable data payload
+                    Transferable transferable = info.getTransferable();
+
+                    //extract the files as a Java List
+                    List<File> files = (List<File>) transferable.getTransferData(DataFlavor.javaFileListFlavor);
+
+                    StringBuilder dropMessage = new StringBuilder(filesDropped.getText());
+
+                    //process the files
+                    for (File file : files) {
+                        dropMessage.append(file.getAbsolutePath() + "\n\n");
+                    }
+
+                    //label.setText("Successfully imported " + files.size() + " file(s)!");
+                    filesDropped.setText(dropMessage.toString());
+                    return true;
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                return false;
+            }
+        });
+
+        return dropPanel;
+    }
+
+    /**
+     * Style the informational/instructional text area
+     * @param textarea The JTextArea to style
+     * @return The styled JTextArea
+     */
+    private static JTextArea styleTextArea(JTextArea textarea) {
+        //enable automatic line and word wrapping
+        textarea.setLineWrap(true);
+        textarea.setWrapStyleWord(true);
+
+        //make it look and behave like a standard JLabel
+        textarea.setEditable(false);
+        textarea.setFocusable(false);
+        textarea.setOpaque(false); // Transparent background
+        textarea.setBorder(null); // Remove default text area borders
+
+        //move the instructions text down a bit
+        textarea.setBorder(new EmptyBorder(35, 0, 0, 0));
+
+        return textarea;
+    }
+
+    /**
+     * Build the main informational part of the UI
+     * @return A panel with all the information and controls, except the summarize button
+     */
+    private static JPanel buildInfoPanel() {
+        //information/config panel
+        JPanel infoPanel = new JPanel(new BorderLayout());
+        infoPanel.setBorder(new EmptyBorder(20, 20, 20, 20));
+
+        //label for port number input
+        JLabel portLabel = new JLabel("Local AI Port: ", SwingConstants.LEFT);
+        portLabel.setFont(new Font("Sans-Serif", Font.PLAIN, 12));
+
+        //port number for LM Studio etc. on localhost
+        JTextField portInput = new JTextField("1234", 6);
+
+        JPanel portPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        infoPanel.add(portPanel, BorderLayout.NORTH);
+
+        portPanel.add(portLabel);
+        portPanel.add(portInput);
+
+        //set up the instructions text
+        String instructionsText = "Drag and drop files to the right, press summarize, and your local AI model (Open AI API) will summarize all the PDFs, Word docs, and Excel and PowerPoint files.";
+        JTextArea instructions = new JTextArea(instructionsText);
+        instructions = styleTextArea(instructions);
+
+        infoPanel.add(instructions, BorderLayout.CENTER);
+
+        JButton resetButton = new JButton("Clear Dropped Files");
+
+        infoPanel.add(resetButton, BorderLayout.SOUTH);
+        return infoPanel;
+    }
+}
