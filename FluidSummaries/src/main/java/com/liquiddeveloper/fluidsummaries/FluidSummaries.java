@@ -61,7 +61,7 @@ public class FluidSummaries {
      * Build the entire UI inside the main window
      * @param frame The main window
      */
-    private static void buildInterface(JFrame frame) {
+    private void buildInterface(JFrame frame) {
         //create a menu
         JMenuBar menuBar = createMenu();
         frame.setJMenuBar(menuBar);
@@ -102,7 +102,7 @@ public class FluidSummaries {
         frame.add(infoPanel, BorderLayout.WEST);
     }
 
-    private static JMenuBar createMenu() {
+    private JMenuBar createMenu() {
         // 1. Create the JMenuBar
         JMenuBar menuBar = new JMenuBar();
 
@@ -147,7 +147,7 @@ public class FluidSummaries {
      * @param filesDropped
      * @return A UI element with drag and drop functionality for files
      */
-    private static JPanel buildDragAndDrop(JTextArea filesDropped) {
+    private JPanel buildDragAndDrop(JTextArea filesDropped) {
         JPanel dropPanel = new JPanel(new BorderLayout());
 
         JLabel dropLabel = new JLabel("Drag & Drop Files Here", SwingConstants.CENTER);
@@ -211,7 +211,7 @@ public class FluidSummaries {
      * @param textarea The JTextArea to style
      * @return The styled JTextArea
      */
-    private static JTextArea styleTextArea(JTextArea textarea) {
+    private JTextArea styleTextArea(JTextArea textarea) {
         //enable automatic line and word wrapping
         textarea.setLineWrap(true);
         textarea.setWrapStyleWord(true);
@@ -232,7 +232,7 @@ public class FluidSummaries {
      * Build the main informational part of the UI
      * @return A panel with all the information and controls, except the summarize button
      */
-    private static JPanel buildInfoPanel() {
+    private JPanel buildInfoPanel() {
         //information/config panel
         JPanel infoPanel = new JPanel(new BorderLayout());
         infoPanel.setBorder(new EmptyBorder(20, 20, 20, 20));
