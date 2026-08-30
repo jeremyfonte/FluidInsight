@@ -19,6 +19,8 @@ import java.util.List;
 public class FluidSummaries {
     //key components
     private final JFrame frame; //main window
+    private JPanel panel;
+
     private JMenuBar menuBar; //app menu
 
     //drag and drop pane
@@ -37,12 +39,15 @@ public class FluidSummaries {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(600, 600);
 
+        panel = new JPanel();
+
         //Make a border layout
-        BorderLayout layout = new BorderLayout();
-        frame.setLayout(layout);
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
         //Build the UI in the window
-        buildInterface(frame);
+        buildInterface();
+
+        frame.add(panel);
 
         //Show the window
         frame.setLocationRelativeTo(null);
@@ -68,24 +73,34 @@ public class FluidSummaries {
 
     /**
      * Build the entire UI inside the main window
-     * @param frame The main window
      */
-    private void buildInterface(JFrame frame) {
+    private void buildInterface() {
         //create a menu
         createMenu();
         frame.setJMenuBar(menuBar);
+
+        buildInfoPanel();
+        panel.add(infoPanel); //add infoPanel to form
 
         //this text area and scroll panel will hold a list of files dropped
         //listing of files dragged onto window
         JTextArea filesDropped = new JTextArea("Files you drop will be listed here:\n\n", 8, 10);
 
+        //create the component that will receive the files
+        //comes with drag and drop functionality
+        buildDragAndDrop(filesDropped);
+
+        //add the drag and drop panel to the frame
+        panel.add(dropPanel);
+
+
         JScrollPane scrollFilesDropped = new JScrollPane(filesDropped);
 
-        JPanel scrollPanel = new JPanel(new BorderLayout());
+        JPanel scrollPanel = new JPanel(new FlowLayout());
         scrollPanel.setBorder(new EmptyBorder(20, 20, 20, 20));
         scrollPanel.add(scrollFilesDropped, BorderLayout.CENTER);
 
-        JPanel bottomPanel = new JPanel(new BorderLayout());
+        JPanel bottomPanel = new JPanel(new FlowLayout());
         bottomPanel.add(scrollPanel, BorderLayout.CENTER);
 
 
@@ -96,17 +111,7 @@ public class FluidSummaries {
 
         bottomPanel.add(summarizeButton, BorderLayout.SOUTH);
 
-        frame.add(bottomPanel, BorderLayout.SOUTH);
-
-        //create the component that will receive the files
-        //comes with drag and drop functionality
-        buildDragAndDrop(filesDropped);
-
-        //add the drag and drop panel to the frame
-        frame.add(dropPanel, BorderLayout.CENTER);
-
-        buildInfoPanel();
-        frame.add(infoPanel, BorderLayout.WEST); //add infoPanel to form
+        panel.add(bottomPanel);
     }
 
     private void createMenu() {
@@ -231,7 +236,7 @@ public class FluidSummaries {
      */
     private void buildInfoPanel() {
         //information/config panel
-        infoPanel = new JPanel(new BorderLayout());
+        infoPanel = new JPanel(new FlowLayout());
         infoPanel.setBorder(new EmptyBorder(20, 20, 20, 20));
 
         //label for port number input
@@ -242,10 +247,23 @@ public class FluidSummaries {
         JTextField portInput = new JTextField("1234", 6);
 
         JPanel portPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        infoPanel.add(portPanel, BorderLayout.NORTH);
+        infoPanel.add(portPanel);
 
         portPanel.add(portLabel);
         portPanel.add(portInput);
+
+        //label for model name input
+        JLabel modelLabel = new JLabel("Full Model Name: ", SwingConstants.LEFT);
+        modelLabel.setFont(new Font("Sans-Serif", Font.PLAIN, 12));
+
+        //model name for LM Studio etc. on localhost
+        JTextField modelInput = new JTextField("", 8);
+
+        JPanel modelPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        infoPanel.add(modelPanel);
+
+        modelPanel.add(modelLabel);
+        modelPanel.add(modelInput);
 
         //set up the instructions text
         String instructionsText = "Drag and drop files to the right, press summarize, and your local AI model (Open AI API) will summarize all the PDFs, Word docs, and Excel and PowerPoint files.";
