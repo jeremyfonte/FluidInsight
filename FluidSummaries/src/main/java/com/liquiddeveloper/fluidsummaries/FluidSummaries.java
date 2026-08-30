@@ -17,8 +17,22 @@ import java.util.List;
  * This app summarizes various text documents dropped onto it using a local LLM
  */
 public class FluidSummaries {
-    private final JFrame frame;
+    //key components
+    private final JFrame frame; //main window
+    JMenuBar menuBar; //app menu
 
+    //listing of files dragged onto window
+    JTextArea filesDropped;
+    JScrollPane scrollFilesDropped;
+    JPanel scrollPanel;
+
+    JPanel bottomPanel;
+    JButton summarizeButton;
+
+    //drag and drop pane
+    JPanel dropPanel;
+
+    JPanel infoPanel;
     /**
      * Constructor; ultimately creates a GUI
      */
@@ -63,24 +77,24 @@ public class FluidSummaries {
      */
     private void buildInterface(JFrame frame) {
         //create a menu
-        JMenuBar menuBar = createMenu();
+        createMenu();
         frame.setJMenuBar(menuBar);
 
         //this text area and scroll panel will hold a list of files dropped
-        JTextArea filesDropped = new JTextArea("Files you drop will be listed here:\n\n", 8, 10);
+        filesDropped = new JTextArea("Files you drop will be listed here:\n\n", 8, 10);
 
-        JScrollPane scrollFilesDropped = new JScrollPane(filesDropped);
+        scrollFilesDropped = new JScrollPane(filesDropped);
 
-        JPanel scrollPanel = new JPanel(new BorderLayout());
+        scrollPanel = new JPanel(new BorderLayout());
         scrollPanel.setBorder(new EmptyBorder(20, 20, 20, 20));
         scrollPanel.add(scrollFilesDropped, BorderLayout.CENTER);
 
-        JPanel bottomPanel = new JPanel(new BorderLayout());
+        bottomPanel = new JPanel(new BorderLayout());
         bottomPanel.add(scrollPanel, BorderLayout.CENTER);
 
 
         //Add the "Summarize" button, which triggers the actual work of this app
-        JButton summarizeButton = new JButton("Summarize");
+        summarizeButton = new JButton("Summarize");
         summarizeButton.setMargin(new Insets(10, 20, 10, 20));
         summarizeButton.setFont(new Font("Sans-serif", Font.BOLD, 18));
 
@@ -90,21 +104,18 @@ public class FluidSummaries {
 
         //create the component that will receive the files
         //comes with drag and drop functionality
-        JPanel dropPanel = buildDragAndDrop(filesDropped);
+        dropPanel = buildDragAndDrop(filesDropped);
 
         //add the drag and drop panel to the frame
         frame.add(dropPanel, BorderLayout.CENTER);
 
-        //
-        JPanel infoPanel = buildInfoPanel();
-
-        //add infoPanel to form
-        frame.add(infoPanel, BorderLayout.WEST);
+        infoPanel = buildInfoPanel();
+        frame.add(infoPanel, BorderLayout.WEST); //add infoPanel to form
     }
 
-    private JMenuBar createMenu() {
+    private void createMenu() {
         // 1. Create the JMenuBar
-        JMenuBar menuBar = new JMenuBar();
+        menuBar = new JMenuBar();
 
         // 2. Create the "File" Menu
         JMenu fileMenu = new JMenu("File");
@@ -138,8 +149,6 @@ public class FluidSummaries {
         // 4. Add Menus to the Menu Bar
         menuBar.add(fileMenu);
         menuBar.add(settingsMenu);
-
-        return menuBar;
     }
 
     /**
