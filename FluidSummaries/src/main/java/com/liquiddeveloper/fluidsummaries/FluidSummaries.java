@@ -19,20 +19,15 @@ import java.util.List;
 public class FluidSummaries {
     //key components
     private final JFrame frame; //main window
-    JMenuBar menuBar; //app menu
-
-    //listing of files dragged onto window
-    JTextArea filesDropped;
-    JScrollPane scrollFilesDropped;
-    JPanel scrollPanel;
-
-    JPanel bottomPanel;
-    JButton summarizeButton;
+    private JMenuBar menuBar; //app menu
 
     //drag and drop pane
-    JPanel dropPanel;
+    private JPanel dropPanel;
 
-    JPanel infoPanel;
+    //information panel
+    private JPanel infoPanel;
+    private JTextArea instructions;
+
     /**
      * Constructor; ultimately creates a GUI
      */
@@ -81,20 +76,21 @@ public class FluidSummaries {
         frame.setJMenuBar(menuBar);
 
         //this text area and scroll panel will hold a list of files dropped
-        filesDropped = new JTextArea("Files you drop will be listed here:\n\n", 8, 10);
+        //listing of files dragged onto window
+        JTextArea filesDropped = new JTextArea("Files you drop will be listed here:\n\n", 8, 10);
 
-        scrollFilesDropped = new JScrollPane(filesDropped);
+        JScrollPane scrollFilesDropped = new JScrollPane(filesDropped);
 
-        scrollPanel = new JPanel(new BorderLayout());
+        JPanel scrollPanel = new JPanel(new BorderLayout());
         scrollPanel.setBorder(new EmptyBorder(20, 20, 20, 20));
         scrollPanel.add(scrollFilesDropped, BorderLayout.CENTER);
 
-        bottomPanel = new JPanel(new BorderLayout());
+        JPanel bottomPanel = new JPanel(new BorderLayout());
         bottomPanel.add(scrollPanel, BorderLayout.CENTER);
 
 
         //Add the "Summarize" button, which triggers the actual work of this app
-        summarizeButton = new JButton("Summarize");
+        JButton summarizeButton = new JButton("Summarize");
         summarizeButton.setMargin(new Insets(10, 20, 10, 20));
         summarizeButton.setFont(new Font("Sans-serif", Font.BOLD, 18));
 
@@ -104,12 +100,12 @@ public class FluidSummaries {
 
         //create the component that will receive the files
         //comes with drag and drop functionality
-        dropPanel = buildDragAndDrop(filesDropped);
+        buildDragAndDrop(filesDropped);
 
         //add the drag and drop panel to the frame
         frame.add(dropPanel, BorderLayout.CENTER);
 
-        infoPanel = buildInfoPanel();
+        buildInfoPanel();
         frame.add(infoPanel, BorderLayout.WEST); //add infoPanel to form
     }
 
@@ -154,10 +150,9 @@ public class FluidSummaries {
     /**
      * Create the functionality and integration to drag and drop files onto part of the window
      * @param filesDropped
-     * @return A UI element with drag and drop functionality for files
      */
-    private JPanel buildDragAndDrop(JTextArea filesDropped) {
-        JPanel dropPanel = new JPanel(new BorderLayout());
+    private void buildDragAndDrop(JTextArea filesDropped) {
+        dropPanel = new JPanel(new BorderLayout());
 
         JLabel dropLabel = new JLabel("Drag & Drop Files Here", SwingConstants.CENTER);
         dropPanel.add(dropLabel, BorderLayout.CENTER);
@@ -211,39 +206,32 @@ public class FluidSummaries {
                 return false;
             }
         });
-
-        return dropPanel;
     }
 
     /**
      * Style the informational/instructional text area
-     * @param textarea The JTextArea to style
-     * @return The styled JTextArea
      */
-    private JTextArea styleTextArea(JTextArea textarea) {
+    private void styleTextArea() {
         //enable automatic line and word wrapping
-        textarea.setLineWrap(true);
-        textarea.setWrapStyleWord(true);
+        instructions.setLineWrap(true);
+        instructions.setWrapStyleWord(true);
 
         //make it look and behave like a standard JLabel
-        textarea.setEditable(false);
-        textarea.setFocusable(false);
-        textarea.setOpaque(false); // Transparent background
-        textarea.setBorder(null); // Remove default text area borders
+        instructions.setEditable(false);
+        instructions.setFocusable(false);
+        instructions.setOpaque(false); // Transparent background
+        instructions.setBorder(null); // Remove default text area borders
 
         //move the instructions text down a bit
-        textarea.setBorder(new EmptyBorder(35, 0, 0, 0));
-
-        return textarea;
+        instructions.setBorder(new EmptyBorder(35, 0, 0, 0));
     }
 
     /**
      * Build the main informational part of the UI
-     * @return A panel with all the information and controls, except the summarize button
      */
-    private JPanel buildInfoPanel() {
+    private void buildInfoPanel() {
         //information/config panel
-        JPanel infoPanel = new JPanel(new BorderLayout());
+        infoPanel = new JPanel(new BorderLayout());
         infoPanel.setBorder(new EmptyBorder(20, 20, 20, 20));
 
         //label for port number input
@@ -261,14 +249,13 @@ public class FluidSummaries {
 
         //set up the instructions text
         String instructionsText = "Drag and drop files to the right, press summarize, and your local AI model (Open AI API) will summarize all the PDFs, Word docs, and Excel and PowerPoint files.";
-        JTextArea instructions = new JTextArea(instructionsText);
-        instructions = styleTextArea(instructions);
+        instructions = new JTextArea(instructionsText);
+        styleTextArea();
 
         infoPanel.add(instructions, BorderLayout.CENTER);
 
         JButton resetButton = new JButton("Clear Dropped Files");
 
         infoPanel.add(resetButton, BorderLayout.SOUTH);
-        return infoPanel;
     }
 }
