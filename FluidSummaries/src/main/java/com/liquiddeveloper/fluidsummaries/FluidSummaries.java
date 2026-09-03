@@ -19,7 +19,7 @@ import java.util.List;
 public class FluidSummaries {
     //key components
     private final JFrame frame; //main window
-    private JPanel panel;
+    private final JPanel panel;
 
     private JMenuBar menuBar; //app menu
 
@@ -82,6 +82,13 @@ public class FluidSummaries {
         buildInfoPanel();
         panel.add(infoPanel); //add infoPanel to form
 
+        //set up the instructions text
+        String instructionsText = "Drag and drop files below, press summarize, and your local AI model (Open AI API) will summarize all the PDFs, Word docs, and Excel and PowerPoint files.";
+        instructions = new JTextArea(instructionsText);
+        styleTextArea();
+
+        panel.add(instructions);
+
         //this text area and scroll panel will hold a list of files dropped
         //listing of files dragged onto window
         JTextArea filesDropped = new JTextArea("Files you drop will be listed here:\n\n", 8, 10);
@@ -92,7 +99,6 @@ public class FluidSummaries {
 
         //add the drag and drop panel to the frame
         panel.add(dropPanel);
-
 
         JScrollPane scrollFilesDropped = new JScrollPane(filesDropped);
 
@@ -166,8 +172,10 @@ public class FluidSummaries {
         Border lineBorder = BorderFactory.createLineBorder(Color.BLACK, 2);
 
         //create your inner padding
-        Border dragPadding = new EmptyBorder(20, 25, 20, 25);
+        Border dragPadding = new EmptyBorder(5, 20, 5, 20);
         dropPanel.setBorder(new CompoundBorder(dragPadding, lineBorder));
+
+        dropPanel.setPreferredSize(new Dimension(dropPanel.getPreferredSize().width, 350));
 
         //
         //Code to make the dropPanel drag and drop files
@@ -228,7 +236,7 @@ public class FluidSummaries {
         instructions.setBorder(null); // Remove default text area borders
 
         //move the instructions text down a bit
-        instructions.setBorder(new EmptyBorder(35, 0, 0, 0));
+        instructions.setBorder(new EmptyBorder(20, 20, 20, 20));
     }
 
     /**
@@ -265,15 +273,8 @@ public class FluidSummaries {
         modelPanel.add(modelLabel);
         modelPanel.add(modelInput);
 
-        //set up the instructions text
-        String instructionsText = "Drag and drop files to the right, press summarize, and your local AI model (Open AI API) will summarize all the PDFs, Word docs, and Excel and PowerPoint files.";
-        instructions = new JTextArea(instructionsText);
-        styleTextArea();
-
-        infoPanel.add(instructions, BorderLayout.CENTER);
-
         JButton resetButton = new JButton("Clear Dropped Files");
 
-        infoPanel.add(resetButton, BorderLayout.SOUTH);
+        infoPanel.add(resetButton);
     }
 }
