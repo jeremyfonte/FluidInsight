@@ -116,15 +116,20 @@ public class FluidSummaries {
 
         bottomPanel.add(scrollPanel);
 
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
+
         JButton resetButton = new JButton("Clear Dropped Files");
-        bottomPanel.add(resetButton);
+        buttonPanel.add(resetButton);
 
         //Add the "Summarize" button, which triggers the actual work of this app
         JButton summarizeButton = new JButton("Summarize");
         summarizeButton.setMargin(new Insets(10, 20, 10, 20));
         summarizeButton.setFont(new Font("Sans-serif", Font.BOLD, 18));
 
-        bottomPanel.add(summarizeButton);
+        buttonPanel.add(summarizeButton);
+
+        bottomPanel.add(buttonPanel);
 
         panel.add(bottomPanel);
     }
