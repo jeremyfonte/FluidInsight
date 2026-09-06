@@ -37,9 +37,10 @@ public class FluidSummaries {
         //Create the window
         frame = new JFrame("Fluid Summaries");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(600, 600);
 
         panel = new JPanel();
+
+        frame.setSize(600, 600);
 
         //Make a border layout
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
@@ -48,6 +49,8 @@ public class FluidSummaries {
         buildInterface();
 
         frame.add(panel);
+
+        //frame.pack();
 
         //Show the window
         frame.setLocationRelativeTo(null);
@@ -104,18 +107,24 @@ public class FluidSummaries {
 
         JPanel scrollPanel = new JPanel(new FlowLayout());
         scrollPanel.setBorder(new EmptyBorder(20, 20, 20, 20));
-        scrollPanel.add(scrollFilesDropped, BorderLayout.CENTER);
+        scrollPanel.add(scrollFilesDropped);
 
-        JPanel bottomPanel = new JPanel(new FlowLayout());
-        bottomPanel.add(scrollPanel, BorderLayout.CENTER);
+        scrollFilesDropped.setPreferredSize(new Dimension(560, 250));
 
+        JPanel bottomPanel = new JPanel();
+        bottomPanel.setLayout(new BoxLayout(bottomPanel, BoxLayout.Y_AXIS));
+
+        bottomPanel.add(scrollPanel);
+
+        JButton resetButton = new JButton("Clear Dropped Files");
+        bottomPanel.add(resetButton);
 
         //Add the "Summarize" button, which triggers the actual work of this app
         JButton summarizeButton = new JButton("Summarize");
         summarizeButton.setMargin(new Insets(10, 20, 10, 20));
         summarizeButton.setFont(new Font("Sans-serif", Font.BOLD, 18));
 
-        bottomPanel.add(summarizeButton, BorderLayout.SOUTH);
+        bottomPanel.add(summarizeButton);
 
         panel.add(bottomPanel);
     }
@@ -175,7 +184,7 @@ public class FluidSummaries {
         Border dragPadding = new EmptyBorder(5, 20, 5, 20);
         dropPanel.setBorder(new CompoundBorder(dragPadding, lineBorder));
 
-        dropPanel.setPreferredSize(new Dimension(dropPanel.getPreferredSize().width, 350));
+        dropPanel.setPreferredSize(new Dimension(400, 250));
 
         //
         //Code to make the dropPanel drag and drop files
@@ -236,7 +245,7 @@ public class FluidSummaries {
         instructions.setBorder(null); // Remove default text area borders
 
         //move the instructions text down a bit
-        instructions.setBorder(new EmptyBorder(20, 20, 20, 20));
+        instructions.setBorder(new EmptyBorder(0, 20, 20, 20));
     }
 
     /**
@@ -265,16 +274,12 @@ public class FluidSummaries {
         modelLabel.setFont(new Font("Sans-Serif", Font.PLAIN, 12));
 
         //model name for LM Studio etc. on localhost
-        JTextField modelInput = new JTextField("", 8);
+        JTextField modelInput = new JTextField("", 14);
 
         JPanel modelPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         infoPanel.add(modelPanel);
 
         modelPanel.add(modelLabel);
         modelPanel.add(modelInput);
-
-        JButton resetButton = new JButton("Clear Dropped Files");
-
-        infoPanel.add(resetButton);
     }
 }
