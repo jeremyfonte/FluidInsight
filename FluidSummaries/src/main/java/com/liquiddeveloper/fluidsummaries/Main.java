@@ -9,8 +9,10 @@ public class Main {
      */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
+            FluidSummariesModel model = new FluidSummariesModel();
             FluidSummariesView view = new FluidSummariesView();
 
+            new FluidSummariesController(model, view);
 
             view.show();
         });
