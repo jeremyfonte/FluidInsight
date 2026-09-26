@@ -14,9 +14,9 @@ import javax.swing.border.EmptyBorder;
 import java.util.List;
 
 /**
- * This app summarizes various text documents dropped onto it using a local LLM
+ * This app summarizes various text/Office documents dropped onto it using a local LLM
  */
-public class FluidSummaries {
+public class FluidSummariesView {
     //key components
     private final JFrame frame; //main window
     private final JPanel panel;
@@ -33,7 +33,7 @@ public class FluidSummaries {
     /**
      * Constructor; ultimately creates a GUI
      */
-    public FluidSummaries() {
+    public FluidSummariesView() {
         //Create the window
         frame = new JFrame("Fluid Summaries");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -62,16 +62,6 @@ public class FluidSummaries {
      */
     public void show() {
         frame.setVisible(true);
-    }
-
-    /**
-     * Executable method
-     * @param args Not used at this time
-     */
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            new FluidSummaries().show();
-        });
     }
 
     /**
