@@ -30,6 +30,15 @@ public class FluidSummariesView {
     private JPanel infoPanel;
     private JTextArea instructions;
 
+    //model selection
+    private JComboBox<String> modelList;
+    private JButton modelSearchButton;
+
+    //Summarize documents button
+    private JButton summarizeButton;
+    //clear document list button
+    private JButton clearButton;
+
     /**
      * Constructor; ultimately creates a GUI
      */
@@ -50,8 +59,6 @@ public class FluidSummariesView {
 
         frame.add(panel);
 
-        //frame.pack();
-
         //Show the window
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
@@ -62,6 +69,20 @@ public class FluidSummariesView {
      */
     public void show() {
         frame.setVisible(true);
+    }
+
+    //let controller handle "load model list" button click
+    public void addClickListenerModelButton(ActionListener listener) {
+        modelSearchButton.addActionListener(listener);
+    }
+
+    //let controller handle "clear document list" button click
+    public void addClickListenerClearButton(ActionListener listener) {
+        clearButton.addActionListener(listener);
+    }
+
+    public void addClickListenerSummarizeButton(ActionListener listener) {
+        summarizeButton.addActionListener(listener);
     }
 
     /**
@@ -109,11 +130,11 @@ public class FluidSummariesView {
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
 
-        JButton resetButton = new JButton("Clear Dropped Files");
-        buttonPanel.add(resetButton);
+        clearButton = new JButton("Clear Dropped Files");
+        buttonPanel.add(clearButton);
 
         //Add the "Summarize" button, which triggers the actual work of this app
-        JButton summarizeButton = new JButton("Summarize");
+        summarizeButton = new JButton("Summarize");
         summarizeButton.setMargin(new Insets(10, 20, 10, 20));
         summarizeButton.setFont(new Font("Sans-serif", Font.BOLD, 18));
 
@@ -265,16 +286,18 @@ public class FluidSummariesView {
         portPanel.add(portInput);
 
         //label for model name input
-        JLabel modelLabel = new JLabel("Full Model Name: ", SwingConstants.LEFT);
+        JLabel modelLabel = new JLabel("Model Name: ", SwingConstants.LEFT);
         modelLabel.setFont(new Font("Sans-Serif", Font.PLAIN, 12));
 
         //model name for LM Studio etc. on localhost
-        JTextField modelInput = new JTextField("", 14);
+        modelList = new JComboBox<>();
+        modelSearchButton = new JButton("Get Model List");
 
         JPanel modelPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         infoPanel.add(modelPanel);
 
         modelPanel.add(modelLabel);
-        modelPanel.add(modelInput);
+        modelPanel.add(modelList);
+        modelPanel.add(modelSearchButton);
     }
 }

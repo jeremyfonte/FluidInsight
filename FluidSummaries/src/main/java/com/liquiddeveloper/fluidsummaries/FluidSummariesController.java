@@ -8,6 +8,6 @@ public class FluidSummariesController {
         this.model = model;
         this.view = view;
 
-
+        
     }
 }
