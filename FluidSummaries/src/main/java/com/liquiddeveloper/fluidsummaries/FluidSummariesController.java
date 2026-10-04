@@ -2,6 +2,9 @@ package com.liquiddeveloper.fluidsummaries;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URL;
 
 public class FluidSummariesController {
     private FluidSummariesModel model;
@@ -16,11 +19,38 @@ public class FluidSummariesController {
         this.view.addClickListenerModelButton(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                //make HTTP GET call to see available AI models
-                int port = model.getPort();
-
-
+                ProcessModelButtonClick();
             }
         });
+    }
+
+    private void ProcessModelButtonClick() {
+        //make HTTP GET call to see available AI models
+        int port = -1;
+        try {
+            port = model.getPort();
+        }
+        catch(Exception ex) {
+            //default LM Studio port
+            port = 1234;
+        }
+
+        //LM Studio URL for retrieving model list
+        URL urlGetModels;
+        try {
+            urlGetModels = URI.create("http://localhost:" + port + "/api/v1/models").toURL();
+        }
+        catch(MalformedURLException e) {
+            return;
+        }
+
+        String getResponse = http.GetVerb(urlGetModels);
+
+        if(getResponse == null) {
+            return;
+        }
+        else {
+            System.out.print(getResponse);
+        }
     }
 }
