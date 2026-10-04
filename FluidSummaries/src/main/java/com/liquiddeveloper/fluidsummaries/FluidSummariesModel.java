@@ -1,7 +1,23 @@
 package com.liquiddeveloper.fluidsummaries;
 
 public class FluidSummariesModel {
-    private int port;
+    private int port = 1234;
+    private String aiModelName;
 
+    //getters/setters for port
+    public int getPort() {
+        if(port < 1 || port > 65535) {
+            throw new RuntimeException("Invalid port");
+        }
+        else {
+            return port;
+        }
+    }
+    public void setPort(int port) {
+        if(port < 1 || port > 65535) {
+            throw new RuntimeException("Invalid port");
+        }
 
+        this.port = port;
+    }
 }

@@ -71,6 +71,8 @@ public class FluidSummariesView {
         frame.setVisible(true);
     }
 
+    //*** methods to let controller handle UI events
+
     //let controller handle "load model list" button click
     public void addClickListenerModelButton(ActionListener listener) {
         modelSearchButton.addActionListener(listener);
