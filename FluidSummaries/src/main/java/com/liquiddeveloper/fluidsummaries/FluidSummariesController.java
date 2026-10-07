@@ -5,6 +5,7 @@ import java.awt.event.ActionListener;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URL;
+import com.google.gson.Gson;
 
 public class FluidSummariesController {
     private FluidSummariesModel model;
@@ -44,13 +45,17 @@ public class FluidSummariesController {
             return;
         }
 
-        String getResponse = http.GetVerb(urlGetModels);
+
+        String getResponse = http.GetVerb(urlGetModels); //HTTP GET to retrieve a list of models
 
         if(getResponse == null) {
-            return;
+            System.out.println("Error with GET request");
         }
         else {
-            System.out.print(getResponse);
+            System.out.print(getResponse); //print the JSON or an error message
+
+            
         }
+
     }
 }
