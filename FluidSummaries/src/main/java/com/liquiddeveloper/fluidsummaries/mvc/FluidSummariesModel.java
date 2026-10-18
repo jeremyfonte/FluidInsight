@@ -1,4 +1,4 @@
-package com.liquiddeveloper.fluidsummaries;
+package com.liquiddeveloper.fluidsummaries.mvc;
 
 public class FluidSummariesModel {
     private int port = 1234;

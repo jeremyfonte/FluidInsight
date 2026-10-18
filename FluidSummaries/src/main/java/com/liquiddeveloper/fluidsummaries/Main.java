@@ -1,5 +1,7 @@
 package com.liquiddeveloper.fluidsummaries;
 
+import com.liquiddeveloper.fluidsummaries.mvc.*;
+
 import javax.swing.*;
 
 public class Main {

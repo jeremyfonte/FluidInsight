@@ -1,4 +1,4 @@
-package com.liquiddeveloper.fluidsummaries;
+package com.liquiddeveloper.fluidsummaries.mvc;
 
 import java.awt.*;
 import java.awt.datatransfer.DataFlavor;

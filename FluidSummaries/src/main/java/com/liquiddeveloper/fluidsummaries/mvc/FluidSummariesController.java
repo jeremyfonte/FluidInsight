@@ -1,18 +1,19 @@
-package com.liquiddeveloper.fluidsummaries;
+package com.liquiddeveloper.fluidsummaries.mvc;
+
+import com.liquiddeveloper.fluidsummaries.http.HttpCode;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URL;
-import com.google.gson.Gson;
 
 public class FluidSummariesController {
     private FluidSummariesModel model;
     private FluidSummariesView view;
     private HttpCode http;
 
-    FluidSummariesController(FluidSummariesModel model, FluidSummariesView view) {
+    public FluidSummariesController(FluidSummariesModel model, FluidSummariesView view) {
         this.model = model;
         this.view = view;
         this.http = new HttpCode();
@@ -27,7 +28,7 @@ public class FluidSummariesController {
 
     private void ProcessModelButtonClick() {
         //make HTTP GET call to see available AI models
-        int port = -1;
+        int port;
         try {
             port = model.getPort();
         }
@@ -48,11 +49,13 @@ public class FluidSummariesController {
 
         String getResponse = http.GetVerb(urlGetModels); //HTTP GET to retrieve a list of models
 
+        //something went wrong with HTTP request
         if(getResponse == null) {
             System.out.println("Error with GET request");
         }
+        //Successful HTTP request
         else {
-            System.out.print(getResponse); //print the JSON or an error message
+            System.out.print(getResponse); //print the JSON
 
             
         }
