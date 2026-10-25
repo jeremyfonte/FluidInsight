@@ -7,6 +7,11 @@ import java.awt.event.ActionListener;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URL;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+import java.lang.reflect.Type;
+import java.util.ArrayList;
+import java.util.Map;
 
 public class FluidSummariesController {
     private FluidSummariesModel model;
@@ -46,8 +51,8 @@ public class FluidSummariesController {
             return;
         }
 
-
-        String getResponse = http.GetVerb(urlGetModels); //HTTP GET to retrieve a list of models
+        //HTTP GET to retrieve a list of models
+        String getResponse = http.GetVerb(urlGetModels);
 
         //something went wrong with HTTP request
         if(getResponse == null) {
@@ -57,7 +62,28 @@ public class FluidSummariesController {
         else {
             System.out.print(getResponse); //print the JSON
 
-            
+            // Instantiate Gson
+            Gson gson = new Gson();
+
+            // Define the destination type as Map<String, Object>
+            Type mapType = new TypeToken<Map<String, Object>>() {}.getType();
+
+            // Perform the conversion
+            Map<String, Object> availableModels = gson.fromJson(getResponse, mapType);
+
+            PopulateModels(availableModels);
+        }
+
+    }
+    private void PopulateModels(Map<String, Object> availableModels) {
+        ArrayList<Object> models = (ArrayList<Object>) availableModels.get("models");
+
+        for(Object model : models) {
+            Map<String, Object> modelMap = (Map<String, Object>) model;
+            String modelKey = (String) modelMap.get("key");
+            String modelDisplayName = (String) modelMap.get("display_name");
+
+            System.out.println(modelKey);
         }
 
     }
