@@ -302,4 +302,10 @@ public class FluidSummariesView {
         modelPanel.add(modelList);
         modelPanel.add(modelSearchButton);
     }
+
+    public void setModelList(List<String> modelKeys) {
+        for (String modelKey : modelKeys) {
+            modelList.addItem(modelKey);
+        }
+    }
 }

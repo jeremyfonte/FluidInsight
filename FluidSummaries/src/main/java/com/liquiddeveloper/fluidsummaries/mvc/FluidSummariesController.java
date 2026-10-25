@@ -77,14 +77,17 @@ public class FluidSummariesController {
     }
     private void PopulateModels(Map<String, Object> availableModels) {
         ArrayList<Object> models = (ArrayList<Object>) availableModels.get("models");
+        ArrayList<String> modelKeys = new ArrayList<>();
 
         for(Object model : models) {
             Map<String, Object> modelMap = (Map<String, Object>) model;
             String modelKey = (String) modelMap.get("key");
-            String modelDisplayName = (String) modelMap.get("display_name");
+            //String modelDisplayName = (String) modelMap.get("display_name");
 
+            modelKeys.add(modelKey);
             System.out.println(modelKey);
         }
 
+        view.setModelList(modelKeys);
     }
 }
