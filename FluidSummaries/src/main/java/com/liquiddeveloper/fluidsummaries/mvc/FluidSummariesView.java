@@ -275,7 +275,7 @@ public class FluidSummariesView {
         infoPanel.setBorder(new EmptyBorder(20, 20, 20, 20));
 
         //label for port number input
-        JLabel portLabel = new JLabel("Local AI Port: ", SwingConstants.LEFT);
+        JLabel portLabel = new JLabel("Local Port: ", SwingConstants.LEFT);
         portLabel.setFont(new Font("Sans-Serif", Font.PLAIN, 12));
 
         //port number for LM Studio etc. on localhost
@@ -288,11 +288,13 @@ public class FluidSummariesView {
         portPanel.add(portInput);
 
         //label for model name input
-        JLabel modelLabel = new JLabel("Model Name: ", SwingConstants.LEFT);
+        JLabel modelLabel = new JLabel("Model: ", SwingConstants.LEFT);
         modelLabel.setFont(new Font("Sans-Serif", Font.PLAIN, 12));
 
         //model name for LM Studio etc. on localhost
         modelList = new JComboBox<>();
+        modelList.setPreferredSize(new Dimension(150, modelList.getPreferredSize().height));
+
         modelSearchButton = new JButton("Get Model List");
 
         JPanel modelPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
