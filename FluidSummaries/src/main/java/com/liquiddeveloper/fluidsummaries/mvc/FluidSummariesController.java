@@ -33,19 +33,14 @@ public class FluidSummariesController {
 
     private void ProcessModelButtonClick() {
         //make HTTP GET call to see available AI models
-        int port;
-        try {
-            port = model.getPort();
-        }
-        catch(Exception ex) {
-            //default LM Studio port
-            port = 1234;
-        }
+
+        //retrieve the port number
+        model.setPort(view.getPort());
 
         //LM Studio URL for retrieving model list
         URL urlGetModels;
         try {
-            urlGetModels = URI.create("http://localhost:" + port + "/api/v1/models").toURL();
+            urlGetModels = URI.create("http://localhost:" + model.getPort() + "/api/v1/models").toURL();
         }
         catch(MalformedURLException e) {
             return;

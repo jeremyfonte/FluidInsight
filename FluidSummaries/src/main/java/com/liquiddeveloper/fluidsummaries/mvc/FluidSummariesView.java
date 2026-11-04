@@ -39,6 +39,9 @@ public class FluidSummariesView {
     //clear document list button
     private JButton clearButton;
 
+    //the port to connect to with HTTP
+    private JTextField portInput;
+
     /**
      * Constructor; ultimately creates a GUI
      */
@@ -279,7 +282,7 @@ public class FluidSummariesView {
         portLabel.setFont(new Font("Sans-Serif", Font.PLAIN, 12));
 
         //port number for LM Studio etc. on localhost
-        JTextField portInput = new JTextField("1234", 6);
+        portInput = new JTextField("1234", 6);
 
         JPanel portPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         infoPanel.add(portPanel);
@@ -310,4 +313,18 @@ public class FluidSummariesView {
             modelList.addItem(modelKey);
         }
     }
+
+    //read the port, if there's an issue return default of 1234
+    public int getPort() {
+        String portString = portInput.getText();
+        int port = 1234;
+        try {
+            port = Integer.parseInt(portString);
+            return port;
+        }
+        catch(Exception ex) {
+            return port;
+        }
+    }
+
 }
