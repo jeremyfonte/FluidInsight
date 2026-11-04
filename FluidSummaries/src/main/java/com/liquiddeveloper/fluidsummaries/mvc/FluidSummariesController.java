@@ -23,12 +23,25 @@ public class FluidSummariesController {
         this.view = view;
         this.http = new HttpCode();
 
+        //click listener for list models button
         this.view.addClickListenerModelButton(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 ProcessModelButtonClick();
             }
         });
+
+        //click listener for clear document list button
+        this.view.addClickListenerClearButton(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                ProcessClearButtonClick();
+            }
+        });
+    }
+
+    private void ProcessClearButtonClick() {
+        view.resetFilesDroppedText();
     }
 
     private void ProcessModelButtonClick() {

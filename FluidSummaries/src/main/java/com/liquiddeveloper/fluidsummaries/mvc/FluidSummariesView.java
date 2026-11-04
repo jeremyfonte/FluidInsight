@@ -42,6 +42,9 @@ public class FluidSummariesView {
     //the port to connect to with HTTP
     private JTextField portInput;
 
+    private JTextArea filesDropped;
+    private String filesDroppedText = "Files you drop will be listed here:\n\n";
+
     /**
      * Constructor; ultimately creates a GUI
      */
@@ -110,7 +113,7 @@ public class FluidSummariesView {
 
         //this text area and scroll panel will hold a list of files dropped
         //listing of files dragged onto window
-        JTextArea filesDropped = new JTextArea("Files you drop will be listed here:\n\n", 8, 10);
+        filesDropped = new JTextArea(filesDroppedText, 8, 10);
 
         //create the component that will receive the files
         //comes with drag and drop functionality
@@ -325,6 +328,10 @@ public class FluidSummariesView {
         catch(Exception ex) {
             return port;
         }
+    }
+
+    public void resetFilesDroppedText() {
+        filesDropped.setText(filesDroppedText);
     }
 
 }
