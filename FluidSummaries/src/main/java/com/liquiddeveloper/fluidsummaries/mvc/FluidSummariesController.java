@@ -53,7 +53,7 @@ public class FluidSummariesController {
         //LM Studio URL for retrieving model list
         URL urlGetModels;
         try {
-            urlGetModels = URI.create("http://localhost:" + model.getPort() + "/api/v1/models").toURL();
+            urlGetModels = URI.create("http://localhost:" + model.getPort() + "/v1/models").toURL();
         }
         catch(MalformedURLException e) {
             return;
@@ -84,12 +84,12 @@ public class FluidSummariesController {
 
     }
     private void PopulateModels(Map<String, Object> availableModels) {
-        ArrayList<Object> models = (ArrayList<Object>) availableModels.get("models");
+        ArrayList<Object> models = (ArrayList<Object>) availableModels.get("data");
         ArrayList<String> modelKeys = new ArrayList<>();
 
         for(Object model : models) {
             Map<String, Object> modelMap = (Map<String, Object>) model;
-            String modelKey = (String) modelMap.get("key");
+            String modelKey = (String) modelMap.get("id");
             //String modelDisplayName = (String) modelMap.get("display_name");
 
             modelKeys.add(modelKey);
