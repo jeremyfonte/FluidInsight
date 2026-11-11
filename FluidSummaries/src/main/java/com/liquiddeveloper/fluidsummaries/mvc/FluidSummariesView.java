@@ -84,6 +84,11 @@ public class FluidSummariesView {
         modelSearchButton.addActionListener(listener);
     }
 
+    //let controller handle "switch model" combobox action
+    public void addChangeListenerModelCombobox(ActionListener listener) {
+        modelList.addActionListener(listener);
+    }
+
     //let controller handle "clear document list" button click
     public void addClickListenerClearButton(ActionListener listener) {
         clearButton.addActionListener(listener);
@@ -329,6 +334,13 @@ public class FluidSummariesView {
             return port;
         }
     }
+
+    //retrieve the selected model name from the dropdown
+    public String getModelSelected() {
+        return modelList.getSelectedItem().toString();
+    }
+
+
 
     public void resetFilesDroppedText() {
         filesDropped.setText(filesDroppedText);

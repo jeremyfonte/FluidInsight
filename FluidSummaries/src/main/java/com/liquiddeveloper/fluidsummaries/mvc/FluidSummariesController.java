@@ -38,6 +38,15 @@ public class FluidSummariesController {
                 ProcessClearButtonClick();
             }
         });
+
+        this.view.addChangeListenerModelCombobox(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                ProcessModelComboboxChange(e);
+            }
+        });
+
+
     }
 
     private void ProcessClearButtonClick() {
@@ -79,7 +88,12 @@ public class FluidSummariesController {
             // Perform the conversion
             Map<String, Object> availableModels = gson.fromJson(getResponse, mapType);
 
+            //populate the list of available AI models
             PopulateModels(availableModels);
+
+            //store the current AI model name in the MVC model
+            String selectedModelName = view.getModelSelected();
+            model.setAiModelName(selectedModelName);
         }
 
     }
@@ -97,5 +111,11 @@ public class FluidSummariesController {
         }
 
         view.setModelList(modelKeys);
+    }
+
+    //handle a change in the model selection dropdown
+    public void ProcessModelComboboxChange(ActionEvent e) {
+         String newModelName = view.getModelSelected();
+         model.setAiModelName(newModelName);
     }
 }

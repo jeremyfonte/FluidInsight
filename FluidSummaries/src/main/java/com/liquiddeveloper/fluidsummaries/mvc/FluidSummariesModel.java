@@ -20,4 +20,12 @@ public class FluidSummariesModel {
 
         this.port = port;
     }
+
+    //getter/setter for AI model name
+    public String getAiModelName() {
+        return aiModelName;
+    }
+    public void setAiModelName(String aiModelName) {
+        this.aiModelName = aiModelName;
+    }
 }
