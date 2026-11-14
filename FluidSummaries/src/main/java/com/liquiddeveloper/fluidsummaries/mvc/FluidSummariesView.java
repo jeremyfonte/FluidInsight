@@ -151,7 +151,7 @@ public class FluidSummariesView {
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
 
-        clearButton = new JButton("Clear Dropped Files / Unload Model");
+        clearButton = new JButton("Clear Dropped Files");
         buttonPanel.add(clearButton);
 
         //Add the "Summarize" button, which triggers the actual work of this app

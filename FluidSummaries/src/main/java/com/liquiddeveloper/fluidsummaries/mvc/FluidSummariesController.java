@@ -99,10 +99,6 @@ public class FluidSummariesController {
                 return false;
             }
         });
-
-
-
-
     }
 
     private void ProcessClearButtonClick() {
