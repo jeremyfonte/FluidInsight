@@ -26,6 +26,10 @@ public class FluidSummariesView {
     //drag and drop pane
     private JPanel dropPanel;
 
+    public JPanel getDropPanel() {
+        return dropPanel;
+    }
+
     //information panel
     private JPanel infoPanel;
     private JTextArea instructions;
@@ -43,6 +47,10 @@ public class FluidSummariesView {
     private JTextField portInput;
 
     private JTextArea filesDropped;
+    public JTextArea getFilesDropped() {
+        return filesDropped;
+    }
+
     private String filesDroppedText = "Files you drop will be listed here:\n\n";
 
     /**
@@ -215,48 +223,7 @@ public class FluidSummariesView {
 
         dropPanel.setPreferredSize(new Dimension(400, 250));
 
-        //
-        //Code to make the dropPanel drag and drop files
-        //
-        //assign the custom TransferHandler to the panel
-        dropPanel.setTransferHandler(new TransferHandler() {
-            @Override
-            public boolean canImport(TransferHandler.TransferSupport info) {
-                //check if the drop contains file data
-                return info.isDataFlavorSupported(DataFlavor.javaFileListFlavor);
-            }
 
-            @Override
-            @SuppressWarnings("unchecked")
-            public boolean importData(TransferHandler.TransferSupport info) {
-                if (!canImport(info)) {
-                    return false;
-                }
-
-                try {
-                    //fetch the transferable data payload
-                    Transferable transferable = info.getTransferable();
-
-                    //extract the files as a Java List
-                    List<File> files = (List<File>) transferable.getTransferData(DataFlavor.javaFileListFlavor);
-
-                    StringBuilder dropMessage = new StringBuilder(filesDropped.getText());
-
-                    //process the files
-                    for (File file : files) {
-                        dropMessage.append(file.getAbsolutePath() + "\n\n");
-                    }
-
-                    //label.setText("Successfully imported " + files.size() + " file(s)!");
-                    filesDropped.setText(dropMessage.toString());
-                    return true;
-
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-                return false;
-            }
-        });
     }
 
     /**

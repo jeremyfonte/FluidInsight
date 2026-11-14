@@ -2,15 +2,21 @@ package com.liquiddeveloper.fluidsummaries.mvc;
 
 import com.liquiddeveloper.fluidsummaries.http.HttpCode;
 
+import java.awt.datatransfer.DataFlavor;
+import java.awt.datatransfer.Transferable;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URL;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
+
+import javax.swing.*;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 public class FluidSummariesController {
@@ -42,9 +48,59 @@ public class FluidSummariesController {
         this.view.addChangeListenerModelCombobox(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                ProcessModelComboboxChange(e);
+                ProcessModelComboboxChange();
             }
         });
+
+        //
+        //Code to make the dropPanel drag and drop files
+        //
+        //assign the custom TransferHandler to the panel
+
+        JPanel dropPanel = this.view.getDropPanel();
+        JTextArea filesDropped = this.view.getFilesDropped();
+
+        dropPanel.setTransferHandler(new TransferHandler() {
+            @Override
+            public boolean canImport(TransferHandler.TransferSupport info) {
+                //check if the drop contains file data
+                return info.isDataFlavorSupported(DataFlavor.javaFileListFlavor);
+            }
+
+            @Override
+            @SuppressWarnings("unchecked")
+            public boolean importData(TransferHandler.TransferSupport info) {
+                if (!canImport(info)) {
+                    return false;
+                }
+
+                try {
+                    //fetch the transferable data payload
+                    Transferable transferable = info.getTransferable();
+
+                    //extract the files as a Java List
+                    List<File> files = (List<File>) transferable.getTransferData(DataFlavor.javaFileListFlavor);
+
+                    StringBuilder dropMessage = new StringBuilder(filesDropped.getText());
+
+                    //process the files
+                    for (File file : files) {
+                        dropMessage.append(file.getAbsolutePath() + "\n\n");
+
+                    }
+
+                    //label.setText("Successfully imported " + files.size() + " file(s)!");
+                    filesDropped.setText(dropMessage.toString());
+                    return true;
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                return false;
+            }
+        });
+
+
 
 
     }
@@ -114,7 +170,7 @@ public class FluidSummariesController {
     }
 
     //handle a change in the model selection dropdown
-    public void ProcessModelComboboxChange(ActionEvent e) {
+    public void ProcessModelComboboxChange() {
          String newModelName = view.getModelSelected();
          model.setAiModelName(newModelName);
     }
