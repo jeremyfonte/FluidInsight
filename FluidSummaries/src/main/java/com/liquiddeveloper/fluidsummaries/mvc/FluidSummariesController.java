@@ -52,6 +52,13 @@ public class FluidSummariesController {
             }
         });
 
+        this.view.addClickListenerSummarizeButton(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                ProcessSummarizeButtonClick();
+            }
+        });
+
         //
         //Code to make the dropPanel drag and drop files
         //
@@ -170,5 +177,10 @@ public class FluidSummariesController {
     public void ProcessModelComboboxChange() {
          String newModelName = view.getModelSelected();
          model.setAiModelName(newModelName);
+    }
+
+    //handle click on summarize button
+    public void ProcessSummarizeButtonClick() {
+
     }
 }
