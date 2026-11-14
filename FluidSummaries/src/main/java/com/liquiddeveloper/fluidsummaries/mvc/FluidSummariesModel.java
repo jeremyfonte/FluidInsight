@@ -1,8 +1,31 @@
 package com.liquiddeveloper.fluidsummaries.mvc;
 
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+
 public class FluidSummariesModel {
     private int port = 1234;
     private String aiModelName;
+    private List<File> filesDroppedList = new ArrayList<File>();
+
+    public List<File> getFilesDroppedList() {
+        System.out.println("Retrieving 'files dropped' list");
+        return filesDroppedList;
+    }
+    public void clearFilesDroppedList() {
+        System.out.println("Clearing 'files dropped' list");
+        filesDroppedList.clear();
+    }
+
+    public void addFileDroppedList(File newFile) {
+        System.out.println("Adding file to 'files dropped' list");
+        filesDroppedList.add(newFile);
+    }
+    public void removeFileDroppedList(File newFile) {
+        System.out.println("Removing file from 'files dropped' list");
+        filesDroppedList.remove(newFile);
+    }
 
     //getters/setters for port
     public int getPort() {

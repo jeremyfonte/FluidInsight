@@ -86,7 +86,7 @@ public class FluidSummariesController {
                     //process the files
                     for (File file : files) {
                         dropMessage.append(file.getAbsolutePath() + "\n\n");
-
+                        model.addFileDroppedList(file);
                     }
 
                     //label.setText("Successfully imported " + files.size() + " file(s)!");
@@ -107,6 +107,7 @@ public class FluidSummariesController {
 
     private void ProcessClearButtonClick() {
         view.resetFilesDroppedText();
+        model.clearFilesDroppedList();
     }
 
     private void ProcessModelButtonClick() {
