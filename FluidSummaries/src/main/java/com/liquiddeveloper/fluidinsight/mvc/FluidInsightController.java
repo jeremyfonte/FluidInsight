@@ -1,6 +1,7 @@
-package com.liquiddeveloper.fluidsummaries.mvc;
+package com.liquiddeveloper.fluidinsight.mvc;
 
-import com.liquiddeveloper.fluidsummaries.http.HttpCode;
+import com.liquiddeveloper.fluidinsight.http.HttpCode;
+import com.liquiddeveloper.fluidinsight.logic.AI;
 
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.Transferable;
@@ -19,12 +20,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-public class FluidSummariesController {
-    private FluidSummariesModel model;
-    private FluidSummariesView view;
+public class FluidInsightController {
+    private FluidInsightModel model;
+    private FluidInsightView view;
     private HttpCode http;
 
-    public FluidSummariesController(FluidSummariesModel model, FluidSummariesView view) {
+    public FluidInsightController(FluidInsightModel model, FluidInsightView view) {
         this.model = model;
         this.view = view;
         this.http = new HttpCode();
@@ -181,6 +182,13 @@ public class FluidSummariesController {
 
     //handle click on summarize button
     public void ProcessSummarizeButtonClick() {
+        AI ai = new AI();
 
+        int port = model.getPort();
+        String modelName = model.getAiModelName();
+        List<File> filesDroppedList = model.getFilesDroppedList();
+
+        //call the method that kicks off the summarize action
+        ai.Summarize(port, modelName, filesDroppedList);
     }
 }

@@ -1,12 +1,9 @@
-package com.liquiddeveloper.fluidsummaries.mvc;
+package com.liquiddeveloper.fluidinsight.mvc;
 
 import java.awt.*;
-import java.awt.datatransfer.DataFlavor;
-import java.awt.datatransfer.Transferable;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
-import java.io.File;
 import javax.swing.*;
 import javax.swing.border.Border;
 import javax.swing.border.CompoundBorder;
@@ -16,7 +13,7 @@ import java.util.List;
 /**
  * This app summarizes various text/Office documents dropped onto it using a local LLM
  */
-public class FluidSummariesView {
+public class FluidInsightView {
     //key components
     private final JFrame frame; //main window
     private final JPanel panel;
@@ -56,7 +53,7 @@ public class FluidSummariesView {
     /**
      * Constructor; ultimately creates a GUI
      */
-    public FluidSummariesView() {
+    public FluidInsightView() {
         //Create the window
         frame = new JFrame("Fluid Summaries");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

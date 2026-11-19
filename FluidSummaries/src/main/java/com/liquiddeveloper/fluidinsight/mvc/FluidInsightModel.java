@@ -1,10 +1,10 @@
-package com.liquiddeveloper.fluidsummaries.mvc;
+package com.liquiddeveloper.fluidinsight.mvc;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
-public class FluidSummariesModel {
+public class FluidInsightModel {
     private int port = 1234;
     private String aiModelName;
     private List<File> filesDroppedList = new ArrayList<File>();

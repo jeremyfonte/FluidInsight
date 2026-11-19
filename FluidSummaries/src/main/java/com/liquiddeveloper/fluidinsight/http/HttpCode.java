@@ -1,4 +1,4 @@
-package com.liquiddeveloper.fluidsummaries.http;
+package com.liquiddeveloper.fluidinsight.http;
 
 import java.io.BufferedReader;
 import java.io.IOException;
