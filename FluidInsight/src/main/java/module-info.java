@@ -1,4 +1,4 @@
-module FluidSummaries {
+module FluidInsight {
     requires java.datatransfer;
     requires java.desktop;
 
