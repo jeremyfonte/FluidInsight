@@ -289,13 +289,14 @@ public class FluidInsightView {
     //read the port, if there's an issue return default of 1234
     public int getPort() {
         String portString = portInput.getText();
-        int port = 1234;
+        int port;
         try {
             port = Integer.parseInt(portString);
             return port;
         }
         catch(Exception ex) {
-            return port;
+            System.err.println("Invalid port");
+            return -1;
         }
     }
 

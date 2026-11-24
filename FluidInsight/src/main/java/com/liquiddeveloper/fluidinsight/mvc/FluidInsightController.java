@@ -117,8 +117,17 @@ public class FluidInsightController {
     private void ProcessModelButtonClick() {
         //make HTTP GET call to see available AI models
 
-        //retrieve the port number
-        model.setPort(view.getPort());
+        //retrieve the HTTP port number from the view
+        int retrievedPort = view.getPort();
+
+        //if it wasn't an integer and the port is -1, throw an error and show a popup
+        if(retrievedPort < 1 || retrievedPort > 65535) {
+            JOptionPane.showMessageDialog(null, "Invalid port!");
+            throw new RuntimeException("Invalid port");
+        }
+
+        //set the model port number
+        model.setPort(retrievedPort);
 
         //LM Studio URL for retrieving model list
         URL urlGetModels;
