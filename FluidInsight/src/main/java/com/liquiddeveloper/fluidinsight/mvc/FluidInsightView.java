@@ -36,7 +36,7 @@ public class FluidInsightView {
     private JButton modelSearchButton;
 
     //Summarize documents button
-    private JButton summarizeButton;
+    private JButton processFilesButton;
     //clear document list button
     private JButton clearButton;
 
@@ -100,7 +100,7 @@ public class FluidInsightView {
     }
 
     public void addClickListenerSummarizeButton(ActionListener listener) {
-        summarizeButton.addActionListener(listener);
+        processFilesButton.addActionListener(listener);
     }
 
     /**
@@ -151,12 +151,12 @@ public class FluidInsightView {
         clearButton = new JButton("Clear Dropped Files");
         buttonPanel.add(clearButton);
 
-        //Add the "Summarize" button, which triggers the actual work of this app
-        summarizeButton = new JButton("Summarize");
-        summarizeButton.setMargin(new Insets(10, 20, 10, 20));
-        summarizeButton.setFont(new Font("Sans-serif", Font.BOLD, 18));
+        //Add the "Process Files" button, which triggers the actual work of this app
+        processFilesButton = new JButton("Process Files");
+        processFilesButton.setMargin(new Insets(10, 20, 10, 20));
+        processFilesButton.setFont(new Font("Sans-serif", Font.BOLD, 18));
 
-        buttonPanel.add(summarizeButton);
+        buttonPanel.add(processFilesButton);
 
         bottomPanel.add(buttonPanel);
 
