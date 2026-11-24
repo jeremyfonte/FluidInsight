@@ -185,7 +185,11 @@ public class FluidInsightController {
 
     //handle a change in the model selection dropdown
     public void ProcessModelComboboxChange() {
-         String newModelName = view.getModelSelected();
+        if(view.getModelSelected() == null) {
+            return;
+        }
+
+        String newModelName = view.getModelSelected();
          model.setAiModelName(newModelName);
     }
 

@@ -281,6 +281,9 @@ public class FluidInsightView {
     }
 
     public void setModelList(List<String> modelKeys) {
+        modelList.removeAllItems();
+
+        //add the loaded values
         for (String modelKey : modelKeys) {
             modelList.addItem(modelKey);
         }
@@ -302,6 +305,9 @@ public class FluidInsightView {
 
     //retrieve the selected model name from the dropdown
     public String getModelSelected() {
+        if(modelList.getSelectedIndex() == -1) {
+            return null;
+        }
         return modelList.getSelectedItem().toString();
     }
 
