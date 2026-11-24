@@ -99,7 +99,7 @@ public class FluidInsightView {
         clearButton.addActionListener(listener);
     }
 
-    public void addClickListenerSummarizeButton(ActionListener listener) {
+    public void addClickListenerProcessFilesButton(ActionListener listener) {
         processFilesButton.addActionListener(listener);
     }
 

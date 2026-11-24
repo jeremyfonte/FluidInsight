@@ -53,10 +53,10 @@ public class FluidInsightController {
             }
         });
 
-        this.view.addClickListenerSummarizeButton(new ActionListener() {
+        this.view.addClickListenerProcessFilesButton(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                ProcessSummarizeButtonClick();
+                ProcessProcessFilesButtonClick();
             }
         });
 
@@ -194,7 +194,7 @@ public class FluidInsightController {
     }
 
     //handle click on summarize button
-    public void ProcessSummarizeButtonClick() {
+    public void ProcessProcessFilesButtonClick() {
         AI ai = new AI();
 
         int port = model.getPort();
@@ -202,6 +202,6 @@ public class FluidInsightController {
         List<File> filesDroppedList = model.getFilesDroppedList();
 
         //call the method that kicks off the summarize action
-        ai.Summarize(port, modelName, filesDroppedList);
+        ai.ProcessFiles(port, modelName, filesDroppedList);
     }
 }
