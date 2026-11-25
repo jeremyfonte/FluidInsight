@@ -11,7 +11,7 @@ import javax.swing.border.EmptyBorder;
 import java.util.List;
 
 /**
- * This app summarizes various text/Office documents dropped onto it using a local LLM
+ * This app runs inference on various text/Office documents dropped onto it using a local LLM
  */
 public class FluidInsightView {
     //key components
@@ -22,7 +22,7 @@ public class FluidInsightView {
 
     //drag and drop pane
     private JPanel dropPanel;
-
+    //getter
     public JPanel getDropPanel() {
         return dropPanel;
     }
@@ -43,11 +43,14 @@ public class FluidInsightView {
     //the port to connect to with HTTP
     private JTextField portInput;
 
+    //text list of filenames dropped on form
     private JTextArea filesDropped;
+    //getter
     public JTextArea getFilesDropped() {
         return filesDropped;
     }
 
+    //placeholder text for list of filenames dropped
     private String filesDroppedText = "Files you drop will be listed here:\n\n";
 
     /**
@@ -99,6 +102,7 @@ public class FluidInsightView {
         clearButton.addActionListener(listener);
     }
 
+    //let controller handle "process files" button click
     public void addClickListenerProcessFilesButton(ActionListener listener) {
         processFilesButton.addActionListener(listener);
     }
@@ -163,6 +167,9 @@ public class FluidInsightView {
         panel.add(bottomPanel);
     }
 
+    /**
+     * Create a drop-down menu on the main window
+     */
     private void createMenu() {
         // 1. Create the JMenuBar
         menuBar = new JMenuBar();
@@ -280,6 +287,10 @@ public class FluidInsightView {
         modelPanel.add(modelSearchButton);
     }
 
+    /**
+     * Load the LLM model keys (or short names) into the model list combobox
+     * @param modelKeys - a list of model keys from the Open AI API used (locally)
+     */
     public void setModelList(List<String> modelKeys) {
         modelList.removeAllItems();
 
@@ -289,7 +300,10 @@ public class FluidInsightView {
         }
     }
 
-    //read the port, if there's an issue return default of 1234
+    /**
+     * Read the port number from the form, if there's an issue return -1 to signal error state
+     */
+
     public int getPort() {
         String portString = portInput.getText();
         int port;
@@ -303,7 +317,9 @@ public class FluidInsightView {
         }
     }
 
-    //retrieve the selected model name from the dropdown
+    /**
+     * Retrieve the selected model name from the dropdown
+     */
     public String getModelSelected() {
         if(modelList.getSelectedIndex() == -1) {
             return null;
@@ -311,8 +327,9 @@ public class FluidInsightView {
         return modelList.getSelectedItem().toString();
     }
 
-
-
+    /**
+     * Reset the list of dropped filenames to it's initial default value
+     */
     public void resetFilesDroppedText() {
         filesDropped.setText(filesDroppedText);
     }

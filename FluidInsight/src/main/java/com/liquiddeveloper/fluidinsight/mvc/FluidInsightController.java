@@ -144,6 +144,7 @@ public class FluidInsightController {
         //something went wrong with HTTP request
         if(getResponse == null) {
             System.out.println("Error with GET request");
+
         }
         //Successful HTTP request
         else {
