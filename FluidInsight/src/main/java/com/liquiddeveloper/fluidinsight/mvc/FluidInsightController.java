@@ -53,7 +53,7 @@ public class FluidInsightController {
             }
         });
 
-        this.view.addClickListenerProcessFilesButton(new ActionListener() {
+        this.view.addClickListenerProceedButton(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 ProcessProcessFilesButtonClick();

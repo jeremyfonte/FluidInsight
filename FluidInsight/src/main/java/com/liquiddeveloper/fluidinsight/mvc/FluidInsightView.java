@@ -36,7 +36,7 @@ public class FluidInsightView {
     private JButton modelSearchButton;
 
     //Summarize documents button
-    private JButton processFilesButton;
+    private JButton proceedButton;
     //clear document list button
     private JButton clearButton;
 
@@ -58,7 +58,7 @@ public class FluidInsightView {
      */
     public FluidInsightView() {
         //Create the window
-        frame = new JFrame("Fluid Summaries");
+        frame = new JFrame("Fluid Insight");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         panel = new JPanel();
@@ -103,8 +103,8 @@ public class FluidInsightView {
     }
 
     //let controller handle "process files" button click
-    public void addClickListenerProcessFilesButton(ActionListener listener) {
-        processFilesButton.addActionListener(listener);
+    public void addClickListenerProceedButton(ActionListener listener) {
+        proceedButton.addActionListener(listener);
     }
 
     /**
@@ -156,11 +156,11 @@ public class FluidInsightView {
         buttonPanel.add(clearButton);
 
         //Add the "Process Files" button, which triggers the actual work of this app
-        processFilesButton = new JButton("Process Files");
-        processFilesButton.setMargin(new Insets(10, 20, 10, 20));
-        processFilesButton.setFont(new Font("Sans-serif", Font.BOLD, 18));
+        proceedButton = new JButton("Proceed");
+        proceedButton.setMargin(new Insets(10, 20, 10, 20));
+        proceedButton.setFont(new Font("Sans-serif", Font.BOLD, 18));
 
-        buttonPanel.add(processFilesButton);
+        buttonPanel.add(proceedButton);
 
         bottomPanel.add(buttonPanel);
 
@@ -289,7 +289,7 @@ public class FluidInsightView {
 
     /**
      * Load the LLM model keys (or short names) into the model list combobox
-     * @param modelKeys - a list of model keys from the Open AI API used (locally)
+     * @param modelKeys - a list of model keys from the OpenAI API used (locally)
      */
     public void setModelList(List<String> modelKeys) {
         modelList.removeAllItems();
