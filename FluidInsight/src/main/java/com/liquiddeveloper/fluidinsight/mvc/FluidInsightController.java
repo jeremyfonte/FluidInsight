@@ -144,7 +144,7 @@ public class FluidInsightController {
         //something went wrong with HTTP request
         if(getResponse == null) {
             System.out.println("Error with GET request");
-
+            JOptionPane.showMessageDialog(null, "Unable to connect to AI server!");
         }
         //Successful HTTP request
         else {
