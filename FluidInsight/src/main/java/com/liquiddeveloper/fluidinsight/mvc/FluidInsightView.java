@@ -53,6 +53,16 @@ public class FluidInsightView {
     //placeholder text for list of filenames dropped
     private String filesDroppedText = "Files you drop will be listed here:\n\n";
 
+    //
+    //The window where the user can run inference on their documents - opens separately
+    //
+    private final FluidInsightViewQuery fluidInsightViewQuery = new FluidInsightViewQuery();
+
+    public void showFluidInsightViewQuery() {
+        System.out.println("Showing Fluid Insight Query Documents");
+        fluidInsightViewQuery.show();
+    }
+
     /**
      * Constructor; ultimately creates a GUI
      */
@@ -75,7 +85,7 @@ public class FluidInsightView {
 
         //Show the window
         frame.setLocationRelativeTo(null);
-        frame.setVisible(true);
+        //frame.setVisible(true);
     }
 
     /**
@@ -119,7 +129,7 @@ public class FluidInsightView {
         panel.add(infoPanel); //add infoPanel to form
 
         //set up the instructions text
-        String instructionsText = "Drag and drop files below, press summarize, and your local AI model (Open AI API) will summarize all the PDFs, Word docs, and Excel and PowerPoint files.";
+        String instructionsText = "Drag and drop files below, press proceed, and run inference on all the PDFs, Word docs, and Excel and PowerPoint files, using your local LLM (with an OpenAI API).";
         instructions = new JTextArea(instructionsText);
         styleTextArea();
 
