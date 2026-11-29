@@ -1,12 +1,28 @@
 package com.liquiddeveloper.fluidinsight.mvc;
 
 import javax.swing.*;
+import javax.swing.border.Border;
+import java.awt.*;
 
+/**
+ Window for running inference (or queries) on the previously selected documents
+ */
 public class FluidInsightViewQuery
 {
     //key components
     private final JFrame frame; //main window
     private final JPanel panel;
+
+    //elements of the query window
+    private JLabel queryLabel;
+    private JTextArea query;
+    private JScrollPane queryScroll;
+    private JButton queryButton;
+
+    private JLabel responseLabel;
+    private JScrollPane responseScroll;
+    private JTextArea response;
+
 
     public FluidInsightViewQuery() {
         //set up the document query window
@@ -16,11 +32,60 @@ public class FluidInsightViewQuery
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
         frame.setSize(600, 400);
-        frame.add(panel);
         frame.setLocationRelativeTo(null);
+
+        //layout of the query window, essentially
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+
+        //the question side of things
+        buildQueryInterface();
+
+        //the answer side of things
+        buildResponseInterface();
+
+        frame.add(panel);
     }
 
     public void show() {
         frame.setVisible(true);
+    }
+
+    private void buildQueryInterface() {
+        //panel for the question to ask LLM
+        JPanel queryPanel = new JPanel();
+        queryPanel.setLayout(new BorderLayout());
+
+        //create a titled border with margins around it
+        Border queryBorder = BorderFactory.createEmptyBorder(20, 20, 20, 20);
+
+        queryPanel.setBorder(queryBorder);
+
+        queryLabel = new JLabel("Question: ");
+        query = new JTextArea(5, 25);
+        queryScroll = new JScrollPane(query);
+        queryPanel.add(queryLabel,  BorderLayout.WEST);
+        queryPanel.add(queryScroll, BorderLayout.CENTER);
+
+        queryButton = new JButton("Submit");
+        JPanel queryButtonPanel = new JPanel(new FlowLayout());
+        queryButtonPanel.add(queryButton);
+        queryPanel.add(queryButtonPanel, BorderLayout.EAST);
+
+        panel.add(queryPanel);
+    }
+
+    private void buildResponseInterface() {
+        JPanel responsePanel = new JPanel();
+        responsePanel.setLayout(new BorderLayout());
+        Border responseTitledMargin = BorderFactory.createEmptyBorder(20, 20, 20, 20);
+        responsePanel.setBorder(responseTitledMargin);
+
+        responseLabel = new JLabel("Response: ");
+        response = new JTextArea(10, 33);
+        responseScroll = new JScrollPane(response);
+        responsePanel.add(responseLabel, BorderLayout.WEST);
+        responsePanel.add(responseScroll, BorderLayout.CENTER);
+
+        panel.add(responsePanel);
     }
 }

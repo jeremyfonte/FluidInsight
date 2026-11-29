@@ -51,7 +51,7 @@ public class FluidInsightView {
     }
 
     //placeholder text for list of filenames dropped
-    private String filesDroppedText = "Files you drop will be listed here:\n\n";
+    private final String filesDroppedText = "Files you drop will be listed here:\n\n";
 
     //
     //The window where the user can run inference on their documents - opens separately
@@ -75,7 +75,7 @@ public class FluidInsightView {
 
         frame.setSize(600, 600);
 
-        //Make a border layout
+        //Make a box layout
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
         //Build the UI in the window
