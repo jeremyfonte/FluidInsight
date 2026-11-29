@@ -23,6 +23,8 @@ public class FluidInsightViewQuery
     private JScrollPane responseScroll;
     private JTextArea response;
 
+    private JTextArea generalInstructions;
+    private JPanel generalPanel;
 
     public FluidInsightViewQuery() {
         //set up the document query window
@@ -34,8 +36,22 @@ public class FluidInsightViewQuery
         frame.setSize(600, 400);
         frame.setLocationRelativeTo(null);
 
+        JPanel outerPanel = new JPanel(new BorderLayout());
+
         //layout of the query window, essentially
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+
+        //Some instructions
+        String instructionsText = "Enter questions about your documents below, and the model response will appear at the bottom once it's available.";
+        generalInstructions = new JTextArea(instructionsText);
+        styleTextArea();
+        
+        generalPanel = new JPanel(new BorderLayout());
+        generalPanel.add(generalInstructions,  BorderLayout.CENTER);
+        Border generalBorder = BorderFactory.createEmptyBorder(20, 20, 20, 20);
+
+        generalPanel.setBorder(generalBorder);
+        outerPanel.add(generalPanel, BorderLayout.NORTH);
 
         //the question side of things
         buildQueryInterface();
@@ -43,7 +59,9 @@ public class FluidInsightViewQuery
         //the answer side of things
         buildResponseInterface();
 
-        frame.add(panel);
+        outerPanel.add(panel, BorderLayout.CENTER);
+
+        frame.add(outerPanel);
     }
 
     public void show() {
@@ -87,5 +105,17 @@ public class FluidInsightViewQuery
         responsePanel.add(responseScroll, BorderLayout.CENTER);
 
         panel.add(responsePanel);
+    }
+
+    private void styleTextArea() {
+        //enable automatic line and word wrapping
+        generalInstructions.setLineWrap(true);
+        generalInstructions.setWrapStyleWord(true);
+
+        //make it look and behave like a standard JLabel
+        generalInstructions.setEditable(false);
+        generalInstructions.setFocusable(false);
+        generalInstructions.setOpaque(false); // Transparent background
+        generalInstructions.setBorder(null); // Remove default text area borders
     }
 }
