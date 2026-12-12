@@ -202,7 +202,7 @@ public class FluidInsightController {
         List<File> filesDroppedList = model.getFilesDroppedList();
 
         //call the method that kicks off the indexing of the documents
-        AI ai = new AI(port, modelName, filesDroppedList);
+        model.setAi(new AI(port, modelName, filesDroppedList));
 
         view.showFluidInsightViewQuery();
     }

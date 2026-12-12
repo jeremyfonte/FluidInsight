@@ -1,5 +1,7 @@
 package com.liquiddeveloper.fluidinsight.mvc;
 
+import com.liquiddeveloper.fluidinsight.logic.AI;
+
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
@@ -8,6 +10,16 @@ public class FluidInsightModel {
     private int port = 1234;
     private String aiModelName;
     private List<File> filesDroppedList = new ArrayList<File>();
+
+    private AI ai;
+
+    public AI getAi() {
+        return ai;
+    }
+
+    public void setAi(AI ai) {
+        this.ai = ai;
+    }
 
     public List<File> getFilesDroppedList() {
         System.out.println("Retrieving 'files dropped' list");
