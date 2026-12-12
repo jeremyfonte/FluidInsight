@@ -33,7 +33,7 @@ public class FluidInsightViewQuery
 
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
-        frame.setSize(600, 400);
+        frame.setSize(720, 400);
         frame.setLocationRelativeTo(null);
 
         JPanel outerPanel = new JPanel(new BorderLayout());

@@ -21,9 +21,9 @@ import java.util.List;
 import java.util.Map;
 
 public class FluidInsightController {
-    private FluidInsightModel model;
-    private FluidInsightView view;
-    private HttpCode http;
+    private final FluidInsightModel model;
+    private final FluidInsightView view;
+    private final HttpCode http;
 
     public FluidInsightController(FluidInsightModel model, FluidInsightView view) {
         this.model = model;
@@ -191,20 +191,18 @@ public class FluidInsightController {
         }
 
         String newModelName = view.getModelSelected();
-         model.setAiModelName(newModelName);
+        model.setAiModelName(newModelName);
     }
 
     //handle click on summarize button
     public void ProcessProceedButtonClick() {
-        AI ai = new AI();
 
         int port = model.getPort();
         String modelName = model.getAiModelName();
         List<File> filesDroppedList = model.getFilesDroppedList();
 
-        //call the method that kicks off the summarize action
-        //ai.ProcessFiles(port, modelName, filesDroppedList);
-
+        //call the method that kicks off the indexing of the documents
+        AI ai = new AI(port, modelName, filesDroppedList);
 
         view.showFluidInsightViewQuery();
     }

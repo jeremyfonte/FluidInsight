@@ -1,11 +1,67 @@
 package com.liquiddeveloper.fluidinsight.logic;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 
+import dev.langchain4j.data.document.Document;
+import dev.langchain4j.data.document.loader.FileSystemDocumentLoader;
+import dev.langchain4j.data.segment.TextSegment;
+import dev.langchain4j.memory.chat.MessageWindowChatMemory;
+import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.openai.OpenAiChatModel;
+import dev.langchain4j.rag.content.retriever.EmbeddingStoreContentRetriever;
+import dev.langchain4j.service.AiServices;
+import dev.langchain4j.store.embedding.EmbeddingStoreIngestor;
+import dev.langchain4j.store.embedding.inmemory.InMemoryEmbeddingStore;
+
+import javax.swing.*;
+
 public class AI {
-    public void ProcessFiles(int port, String aiModelName, List<File> filesDroppedList)
-    {
+    private int port;
+    private String aiModelName;
+    private List<File> filesDroppedList;
+
+    private ChatModel chatModel;
+    private Assistant assistant;
+    private InMemoryEmbeddingStore<TextSegment> embeddingStore;
+
+    public AI(int port, String aiModelName, List<File> filesDroppedList) {
+        this.port = port;
+        this.aiModelName = aiModelName;
+        this.filesDroppedList = filesDroppedList;
+
+        if(filesDroppedList.isEmpty())
+        {
+            JOptionPane.showMessageDialog(null, "No files provided for AI to analyze!");
+            throw new RuntimeException("No files provided");
+        }
+
+        List<Document> documents = new ArrayList<>();
+
+        for (File file : filesDroppedList) {
+            documents.add(Document.from(file.getName()));
+        }
+
+        embeddingStore = new InMemoryEmbeddingStore<>();
+        EmbeddingStoreIngestor.ingest(documents, embeddingStore);
+
         
+        chatModel = OpenAiChatModel.builder()
+                .baseUrl("http://localhost:" + port + "/v1")
+                .apiKey("lm-studio")
+                .modelName(this.aiModelName)
+                .build();
+
+        assistant = AiServices.builder(Assistant.class)
+                .chatModel(chatModel)
+                .chatMemory(MessageWindowChatMemory.withMaxMessages(10))
+                .contentRetriever(EmbeddingStoreContentRetriever.from(embeddingStore))
+                .build();
+    }
+
+
+    interface Assistant {
+        String chat(String userMessage);
     }
 }
