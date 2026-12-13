@@ -65,6 +65,3 @@ public class AI {
     }
 }
 
-interface Assistant {
-    String chat(String userMessage);
-}

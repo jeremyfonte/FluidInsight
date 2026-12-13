@@ -13,6 +13,7 @@ import java.net.URI;
 import java.net.URL;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
+import com.liquiddeveloper.fluidinsight.logic.Assistant;
 
 import javax.swing.*;
 import java.lang.reflect.Type;
@@ -216,6 +217,8 @@ public class FluidInsightController {
 
     //Process the user's query about their documents (part of sub-view)
     public void ProcessQueryButtonClick() {
+        AI ai = model.getAi();
 
+        Assistant assistant = ai.getAssistant();
     }
 }
