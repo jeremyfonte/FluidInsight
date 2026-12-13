@@ -1,6 +1,8 @@
 package com.liquiddeveloper.fluidinsight.logic;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,12 +42,16 @@ public class AI {
         List<Document> documents = new ArrayList<>();
 
         for (File file : filesDroppedList) {
-            documents.add(Document.from(file.getName()));
+            try {
+                documents.add(Document.from(Files.readString(file.toPath())));
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+
         }
 
         embeddingStore = new InMemoryEmbeddingStore<>();
         EmbeddingStoreIngestor.ingest(documents, embeddingStore);
-
         
         chatModel = OpenAiChatModel.builder()
                 .baseUrl("http://localhost:" + port + "/v1")

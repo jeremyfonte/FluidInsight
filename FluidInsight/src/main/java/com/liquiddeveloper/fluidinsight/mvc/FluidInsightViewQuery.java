@@ -74,7 +74,13 @@ public class FluidInsightViewQuery
         queryButton.addActionListener(listener);
     }
 
+    public String getQuery() {
+        return query.getText();
+    }
 
+    public void setResponse(String text) {
+        response.setText(text);
+    }
 
     private void buildQueryInterface() {
         //panel for the question to ask LLM

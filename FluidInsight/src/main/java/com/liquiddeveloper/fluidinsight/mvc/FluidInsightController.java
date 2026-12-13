@@ -220,5 +220,11 @@ public class FluidInsightController {
         AI ai = model.getAi();
 
         Assistant assistant = ai.getAssistant();
+
+        String query = view.getFluidInsightViewQuery().getQuery();
+
+        String chatResponse = assistant.chat(query);
+
+        view.getFluidInsightViewQuery().setResponse(chatResponse);
     }
 }
