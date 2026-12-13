@@ -68,6 +68,13 @@ public class FluidInsightController {
             }
         });
 
+        this.view.getFluidInsightViewQuery().addClickListenerClearButton(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                ProcessClearQueryButtonClick();
+            }
+        });
+
         //
         //Code to make the dropPanel drag and drop files
         //
@@ -226,5 +233,9 @@ public class FluidInsightController {
         String chatResponse = assistant.chat(query);
 
         view.getFluidInsightViewQuery().setResponse(chatResponse);
+    }
+
+    public void ProcessClearQueryButtonClick() {
+        view.getFluidInsightViewQuery().clearQuery();
     }
 }

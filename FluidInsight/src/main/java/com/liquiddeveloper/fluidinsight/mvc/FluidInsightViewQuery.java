@@ -19,6 +19,7 @@ public class FluidInsightViewQuery
     private JTextArea query;
     private JScrollPane queryScroll;
     private JButton queryButton;
+    private JButton clearButton;
 
     private JLabel responseLabel;
     private JScrollPane responseScroll;
@@ -74,12 +75,22 @@ public class FluidInsightViewQuery
         queryButton.addActionListener(listener);
     }
 
+    //let controller handle "clear" button click to erase contents on the query textarea
+    public void addClickListenerClearButton(ActionListener listener) {
+        clearButton.addActionListener(listener);
+    }
+
+
     public String getQuery() {
         return query.getText();
     }
 
     public void setResponse(String text) {
         response.setText(text);
+    }
+
+    public void clearQuery() {
+        query.setText("");
     }
 
     private void buildQueryInterface() {
@@ -99,9 +110,15 @@ public class FluidInsightViewQuery
         queryPanel.add(queryScroll, BorderLayout.CENTER);
 
         queryButton = new JButton("Submit");
-        JPanel queryButtonPanel = new JPanel(new FlowLayout());
+        JPanel queryButtonPanel = new JPanel();
+        queryButtonPanel.setLayout(new BoxLayout(queryButtonPanel, BoxLayout.Y_AXIS));
         queryButtonPanel.add(queryButton);
+        clearButton = new JButton("Clear");
+        queryButtonPanel.add(clearButton);
         queryPanel.add(queryButtonPanel, BorderLayout.EAST);
+
+
+
 
         panel.add(queryPanel);
     }
