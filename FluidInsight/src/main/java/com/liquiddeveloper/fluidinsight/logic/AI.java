@@ -43,7 +43,14 @@ public class AI {
         List<Document> documents = new ArrayList<Document>();
 
         for (File file : filesDroppedList) {
-            documents.add(FileSystemDocumentLoader.loadDocument(file.getPath()));
+            try {
+                documents.add(FileSystemDocumentLoader.loadDocument(file.getPath()));
+            }
+            catch (IllegalArgumentException e) {
+                JOptionPane.showMessageDialog(null, "Invalid document detected");
+
+                System.err.println(e.getMessage());
+            }
         }
 
         embeddingStore = new InMemoryEmbeddingStore<>();

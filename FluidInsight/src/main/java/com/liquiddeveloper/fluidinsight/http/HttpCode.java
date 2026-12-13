@@ -16,7 +16,7 @@ public class HttpCode
         }
         catch (IOException e) {
             String errMsg = "Error with GET request: " + e.getMessage();
-            //TODO: log error message here once logging is configured
+            System.err.println(errMsg);
 
             return null;
         }
