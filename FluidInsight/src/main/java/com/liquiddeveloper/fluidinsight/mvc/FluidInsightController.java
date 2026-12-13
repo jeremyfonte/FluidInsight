@@ -60,6 +60,13 @@ public class FluidInsightController {
             }
         });
 
+        this.view.getFluidInsightViewQuery().addClickListenerQueryButton(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                ProcessQueryButtonClick();
+            }
+        });
+
         //
         //Code to make the dropPanel drag and drop files
         //
@@ -205,5 +212,10 @@ public class FluidInsightController {
         model.setAi(new AI(port, modelName, filesDroppedList));
 
         view.showFluidInsightViewQuery();
+    }
+
+    //Process the user's query about their documents (part of sub-view)
+    public void ProcessQueryButtonClick() {
+
     }
 }

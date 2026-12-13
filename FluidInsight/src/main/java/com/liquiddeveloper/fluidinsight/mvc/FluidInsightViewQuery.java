@@ -3,6 +3,7 @@ package com.liquiddeveloper.fluidinsight.mvc;
 import javax.swing.*;
 import javax.swing.border.Border;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
 /**
  Window for running inference (or queries) on the previously selected documents
@@ -67,6 +68,13 @@ public class FluidInsightViewQuery
     public void show() {
         frame.setVisible(true);
     }
+
+    //let controller handle "submit" button click for user queries
+    public void addClickListenerQueryButton(ActionListener listener) {
+        queryButton.addActionListener(listener);
+    }
+
+
 
     private void buildQueryInterface() {
         //panel for the question to ask LLM

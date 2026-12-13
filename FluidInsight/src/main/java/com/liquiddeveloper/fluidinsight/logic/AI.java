@@ -60,8 +60,11 @@ public class AI {
                 .build();
     }
 
-
-    interface Assistant {
-        String chat(String userMessage);
+    public Assistant getAssistant() {
+        return assistant;
     }
+}
+
+interface Assistant {
+    String chat(String userMessage);
 }

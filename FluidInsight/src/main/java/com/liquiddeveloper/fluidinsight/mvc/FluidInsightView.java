@@ -58,6 +58,10 @@ public class FluidInsightView {
     //
     private final FluidInsightViewQuery fluidInsightViewQuery = new FluidInsightViewQuery();
 
+    public FluidInsightViewQuery getFluidInsightViewQuery() {
+        return fluidInsightViewQuery;
+    }
+
     public void showFluidInsightViewQuery() {
         System.out.println("Showing Fluid Insight Query Documents");
         fluidInsightViewQuery.show();
