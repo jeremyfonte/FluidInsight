@@ -12,6 +12,7 @@ import dev.langchain4j.data.segment.TextSegment;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.openai.OpenAiChatModel;
+import dev.langchain4j.rag.content.retriever.ContentRetriever;
 import dev.langchain4j.rag.content.retriever.EmbeddingStoreContentRetriever;
 import dev.langchain4j.service.AiServices;
 import dev.langchain4j.store.embedding.EmbeddingStoreIngestor;
@@ -39,20 +40,17 @@ public class AI {
             throw new RuntimeException("No files provided");
         }
 
-        List<Document> documents = new ArrayList<>();
+        List<Document> documents = new ArrayList<Document>();
 
         for (File file : filesDroppedList) {
-            try {
-                documents.add(Document.from(Files.readString(file.toPath())));
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-
+            documents.add(FileSystemDocumentLoader.loadDocument(file.getPath()));
         }
 
         embeddingStore = new InMemoryEmbeddingStore<>();
         EmbeddingStoreIngestor.ingest(documents, embeddingStore);
-        
+
+        ContentRetriever contentRetriever = EmbeddingStoreContentRetriever.from(embeddingStore);
+
         chatModel = OpenAiChatModel.builder()
                 .baseUrl("http://localhost:" + port + "/v1")
                 .apiKey("lm-studio")
@@ -62,7 +60,7 @@ public class AI {
         assistant = AiServices.builder(Assistant.class)
                 .chatModel(chatModel)
                 .chatMemory(MessageWindowChatMemory.withMaxMessages(10))
-                .contentRetriever(EmbeddingStoreContentRetriever.from(embeddingStore))
+                .contentRetriever(contentRetriever)
                 .build();
     }
 
