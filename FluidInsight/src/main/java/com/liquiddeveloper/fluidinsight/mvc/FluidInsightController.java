@@ -2,6 +2,7 @@ package com.liquiddeveloper.fluidinsight.mvc;
 
 import com.liquiddeveloper.fluidinsight.http.HttpCode;
 import com.liquiddeveloper.fluidinsight.logic.AI;
+import com.liquiddeveloper.fluidinsight.logic.Assistant;
 
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.Transferable;
@@ -13,7 +14,6 @@ import java.net.URI;
 import java.net.URL;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-import com.liquiddeveloper.fluidinsight.logic.Assistant;
 
 import javax.swing.*;
 import java.lang.reflect.Type;
@@ -158,7 +158,6 @@ public class FluidInsightController {
 
         //something went wrong with HTTP request
         if(getResponse == null) {
-            System.out.println("Error with GET request");
             JOptionPane.showMessageDialog(null, "Unable to connect to AI server!");
         }
         //Successful HTTP request

@@ -62,6 +62,7 @@ public class AI {
                 .baseUrl("http://localhost:" + port + "/v1")
                 .apiKey("lm-studio")
                 .modelName(this.aiModelName)
+                .temperature(0.1)
                 .build();
 
         assistant = AiServices.builder(Assistant.class)
