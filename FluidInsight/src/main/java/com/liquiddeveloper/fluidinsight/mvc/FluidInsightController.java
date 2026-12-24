@@ -215,14 +215,20 @@ public class FluidInsightController {
         String modelName = model.getAiModelName();
         List<File> filesDroppedList = model.getFilesDroppedList();
 
+        view.showFluidInsightViewLoading();
+
         //call the method that kicks off the indexing of the documents
         model.setAi(new AI(port, modelName, filesDroppedList));
+
+        view.hideFluidInsightViewLoading();
 
         view.showFluidInsightViewQuery();
     }
 
     //Process the user's query about their documents (part of sub-view)
     public void ProcessQueryButtonClick() {
+        view.showFluidInsightViewLoading();
+
         AI ai = model.getAi();
 
         Assistant assistant = ai.getAssistant();
@@ -231,7 +237,11 @@ public class FluidInsightController {
 
         String chatResponse = assistant.chat(query);
 
+        view.hideFluidInsightViewLoading();
+
         view.getFluidInsightViewQuery().setResponse(chatResponse);
+
+        view.queryWindowFocus();
     }
 
     public void ProcessClearQueryButtonClick() {

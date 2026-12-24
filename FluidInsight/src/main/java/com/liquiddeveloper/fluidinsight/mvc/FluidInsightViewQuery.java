@@ -93,6 +93,15 @@ public class FluidInsightViewQuery
         query.setText("");
     }
 
+    public void focus() {
+        SwingUtilities.invokeLater(() -> {
+            frame.setVisible(true);
+            frame.setExtendedState(JFrame.NORMAL); // Restores if minimized
+            frame.toFront();                       // Brings window to the top
+            frame.requestFocus();                  // Requests OS window focus
+        });
+    }
+
     private void buildQueryInterface() {
         //panel for the question to ask LLM
         JPanel queryPanel = new JPanel();

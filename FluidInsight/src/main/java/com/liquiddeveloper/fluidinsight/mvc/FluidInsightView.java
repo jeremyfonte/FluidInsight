@@ -67,6 +67,28 @@ public class FluidInsightView {
         fluidInsightViewQuery.show();
     }
 
+    public void queryWindowFocus() {
+        fluidInsightViewQuery.focus();
+    }
+
+    //
+    //loading window
+    //
+    private final FluidInsightViewLoading fluidInsightViewLoading = new FluidInsightViewLoading();
+
+    public FluidInsightViewLoading getFluidInsightViewLoading() {
+        return fluidInsightViewLoading;
+    }
+
+    public void showFluidInsightViewLoading() {
+        fluidInsightViewLoading.show();
+    }
+
+    public void hideFluidInsightViewLoading() {
+        fluidInsightViewLoading.hide();
+    }
+
+
     /**
      * Constructor; ultimately creates a GUI
      */
