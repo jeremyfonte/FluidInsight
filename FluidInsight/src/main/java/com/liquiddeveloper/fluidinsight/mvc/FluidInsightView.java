@@ -155,7 +155,7 @@ public class FluidInsightView {
         panel.add(infoPanel); //add infoPanel to form
 
         //set up the instructions text
-        String instructionsText = "Drag and drop files below, press proceed, and run inference on all the PDFs, Word docs, and Excel and PowerPoint files, using your local LLM (with an OpenAI API).";
+        String instructionsText = "Drag and drop files below, press proceed, and run inference on most files containing text, including PDFs, Word docs, text files and Excel files, using your local LLM (with an OpenAI API).";
         instructions = new JTextArea(instructionsText);
         styleTextArea();
 
