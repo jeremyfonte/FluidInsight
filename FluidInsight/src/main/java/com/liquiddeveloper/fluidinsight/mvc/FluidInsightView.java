@@ -207,18 +207,17 @@ public class FluidInsightView {
      * Create a drop-down menu on the main window
      */
     private void createMenu() {
-        // 1. Create the JMenuBar
+        // create the JMenuBar
         menuBar = new JMenuBar();
 
-        // 2. Create the "File" Menu
+        // create the "File" Menu
         JMenu fileMenu = new JMenu("File");
         fileMenu.setMnemonic(KeyEvent.VK_F); // Alt + F opens File
 
-        // Create menu items
-        JMenuItem addMenuItem = new JMenuItem("Add File", KeyEvent.VK_A);
+        // create menu items
         JMenuItem exitMenuItem = new JMenuItem("Exit");
 
-        // Add action listener to Exit
+        // add action listener to Exit
         exitMenuItem.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -226,22 +225,18 @@ public class FluidInsightView {
             }
         });
 
-        // Add items to the File menu
-        fileMenu.add(addMenuItem);
-        fileMenu.addSeparator(); // Adds a visual dividing line
+        // add items to the File menu
         fileMenu.add(exitMenuItem);
 
-        // 3. Create the "Edit" Menu
-        JMenu settingsMenu = new JMenu("Settings");
-        JMenuItem modelItem = new JMenuItem("Model and Other Settings");
-        JMenuItem promptItem = new JMenuItem("Custom Prompt");
+        // create the "Help" Menu
+        JMenu helpMenu = new JMenu("Help");
+        JMenuItem modelItem = new JMenuItem("About");
 
-        settingsMenu.add(modelItem);
-        settingsMenu.add(promptItem);
+        helpMenu.add(modelItem);
 
-        // 4. Add Menus to the Menu Bar
+        // Add Menus to the Menu Bar
         menuBar.add(fileMenu);
-        menuBar.add(settingsMenu);
+        menuBar.add(helpMenu);
     }
 
     /**
