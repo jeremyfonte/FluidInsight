@@ -217,8 +217,14 @@ public class FluidInsightController {
 
         view.showFluidInsightViewLoading();
 
-        //call the method that kicks off the indexing of the documents
-        model.setAi(new AI(port, modelName, filesDroppedList));
+        try {
+            //call the method that kicks off the indexing of the documents
+            model.setAi(new AI(port, modelName, filesDroppedList));
+        }
+        catch (Exception e) {
+            view.hideFluidInsightViewLoading();
+            throw e;
+        }
 
         view.hideFluidInsightViewLoading();
 
