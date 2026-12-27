@@ -235,13 +235,18 @@ public class FluidInsightController {
 
         String query = view.getFluidInsightViewQuery().getQuery();
 
-        String chatResponse = assistant.chat(query);
+        try {
+            String chatResponse = assistant.chat(query);
 
-        view.hideFluidInsightViewLoading();
+            view.hideFluidInsightViewLoading();
 
-        view.getFluidInsightViewQuery().setResponse(chatResponse);
+            view.getFluidInsightViewQuery().setResponse(chatResponse);
 
-        view.queryWindowFocus();
+            view.queryWindowFocus();
+        }
+        catch(Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public void ProcessClearQueryButtonClick() {
