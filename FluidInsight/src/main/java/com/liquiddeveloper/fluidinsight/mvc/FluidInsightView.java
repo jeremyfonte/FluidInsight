@@ -88,6 +88,20 @@ public class FluidInsightView {
         fluidInsightViewLoading.hide();
     }
 
+    //
+    //about window
+    //
+    private final FluidInsightViewAbout fluidInsightViewAbout = new FluidInsightViewAbout();
+
+    public FluidInsightViewAbout getFluidInsightViewAbout() {
+        return fluidInsightViewAbout;
+    }
+
+    public void showFluidInsightViewAbout() {
+        fluidInsightViewAbout.show();
+    }
+
+
 
     /**
      * Constructor; ultimately creates a GUI
@@ -230,9 +244,18 @@ public class FluidInsightView {
 
         // create the "Help" Menu
         JMenu helpMenu = new JMenu("Help");
-        JMenuItem modelItem = new JMenuItem("About");
+        JMenuItem aboutItem = new JMenuItem("About");
 
-        helpMenu.add(modelItem);
+        // add action listener to Exit
+        aboutItem.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                showFluidInsightViewAbout();
+            }
+        });
+
+
+        helpMenu.add(aboutItem);
 
         // Add Menus to the Menu Bar
         menuBar.add(fileMenu);
